@@ -188,10 +188,15 @@ body:has(#welcome:not([hidden])) #error{background:#742930}
 .welcome-jm{border-left:1px solid #46627c;padding-left:18px;font-size:16px;line-height:1.04;font-weight:700}
 .welcome-ara{color:#f45a31;font-size:29px;font-weight:750;letter-spacing:-.04em}
 .welcome-hero{
+  --welcome-photo-position:58% 46%;
   position:relative;isolation:isolate;display:flex;flex:1 0 auto;align-items:center;
   min-height:0;padding:clamp(28px,5dvh,48px) var(--welcome-gutter) clamp(34px,9dvh,100px);overflow:hidden;
 }
-.welcome-photo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-width:none;object-fit:cover;object-position:58% 46%}
+.welcome-photo,.welcome-fiber{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--welcome-photo-position);pointer-events:none}
+.welcome-photo{z-index:-2}
+.welcome-fiber{z-index:-1}
+@media(min-aspect-ratio:5/2){.welcome-hero{--welcome-photo-position:58% 59%}}
+@media(prefers-reduced-motion:reduce){.welcome-fiber{display:none}}
 .welcome-hero::before{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:linear-gradient(90deg,#0a2139 0%,rgba(10,33,57,.86) 38%,rgba(10,33,57,.16) 59%,rgba(10,33,57,0) 100%);
@@ -227,7 +232,7 @@ body:has(#welcome:not([hidden])) #error{background:#742930}
 @media(max-width:785px){
  .welcome-nav{flex-wrap:wrap;row-gap:6px}
  .welcome-hero::before{background:linear-gradient(90deg,#0a2139 3%,#0a2139de 58%,#0a213974 100%)}
- .welcome-photo{object-position:64% center}
+ .welcome-hero{--welcome-photo-position:79% 50%}
  .welcome-benefits{padding-inline:10px}.welcome-benefits li+li{padding-inline-start:10px}
 }
 @media(max-width:540px){
@@ -652,6 +657,7 @@ function jmIcon(name){return '<svg class="jm-icon" viewBox="0 0 24 24" aria-hidd
 </div>
 <div class="welcome-hero">
   <img class="welcome-photo" src="assets/hero/tienda-ara.png" alt="" fetchpriority="high">
+  <canvas class="welcome-fiber" width="1536" height="864" aria-hidden="true"></canvas>
   <div class="welcome-content">
     <h1 id="welcome-title">Seguimiento del<br>proyecto de <em>conectividad</em></h1>
     <p>Consulta el avance, las aperturas y el estado de ejecución<br class="welcome-copy-break"> de la red en las tiendas ara.</p>
@@ -2299,7 +2305,120 @@ async function downloadProjectReport(button,isOpenings){
 pdfButton.addEventListener('click',()=>downloadProjectReport(pdfButton,false));
 openingsPdfButton.addEventListener('click',()=>downloadProjectReport(openingsPdfButton,true));
 
-</script></body></html>
+</script><script>
+(() => {
+ const landing = document.getElementById('welcome');
+ const hero = landing.querySelector('.welcome-hero');
+ const canvas = hero.querySelector('.welcome-fiber');
+ const context = canvas.getContext('2d');
+ if (!context || !('IntersectionObserver' in window) || !('ResizeObserver' in window)) return;
+
+ const motion = matchMedia('(prefers-reduced-motion: reduce)');
+ const {width, height} = canvas;
+ // Coordinates in the original photo, from the curb to the entrance.
+ const curves = [
+  [[0,860],[132,820],[275,795],[394,776]],
+  [[394,776],[638,736],[883,693],[1109,662]],
+  [[1109,662],[1146,655],[1207,650],[1177,641]],
+  [[1177,641],[1174,636],[1238,635],[1272,626]]
+ ];
+ const path = [];
+ for (const [start, control1, control2, end] of curves) {
+  const steps = Math.max(8, Math.ceil(Math.hypot(end[0]-start[0],end[1]-start[1])/6));
+  for (let step=0; step<steps; step++) {
+   const t = step/steps, u = 1-t;
+   path.push(start.map((value, axis) =>
+    u**3*value + 3*u**2*t*control1[axis] + 3*u*t**2*control2[axis] + t**3*end[axis]));
+  }
+ }
+ path.push(curves.at(-1).at(-1));
+
+ let visible = false, first = -1, last = -1, timer = 0, request = 0;
+ const clear = () => context.clearRect(0, 0, width, height);
+ const canPlay = () => visible && !landing.hidden && !document.hidden && !motion.matches && first >= 0 && last > first;
+
+ function cropToPhoto() {
+  if (!hero.clientWidth || !hero.clientHeight) return;
+  const scale = Math.max(hero.clientWidth/width, hero.clientHeight/height);
+  const [x,y] = getComputedStyle(hero).getPropertyValue('--welcome-photo-position').trim().split(/\s+/).map(parseFloat);
+  const visibleWidth = hero.clientWidth/scale, visibleHeight = hero.clientHeight/scale;
+  const left = (width-visibleWidth)*x/100, top = (height-visibleHeight)*y/100;
+  const within = ([px,py]) => px>=left && px<=left+visibleWidth && py>=top && py<=top+visibleHeight;
+  first = path.findIndex(within);
+  last = path.findLastIndex(within);
+ }
+
+ function drawSignal(progress, arrival) {
+  clear();
+  const index = first + (last-first)*progress;
+  const base = Math.floor(index), fraction = index-base;
+  const head = path[base].map((value, axis) => value + ((path[base+1]?.[axis] ?? value)-value)*fraction);
+  const tail = Math.max(first, base-13);
+  for (let point=tail; point<=base; point++) {
+   const intensity = (point-tail+1)/(base-tail+1)*(1-arrival);
+   context.beginPath();
+   context.moveTo(...path[point]);
+   context.lineTo(...(point===base?head:path[point+1]));
+   context.strokeStyle = 'rgba(108,215,255,'+intensity*.78+')';
+   context.lineWidth = 2.4;
+   context.shadowColor = '#37baff';
+   context.shadowBlur = 9;
+   context.stroke();
+  }
+  context.shadowBlur = 0;
+  if (arrival && last===path.length-1) {
+   context.beginPath();
+   context.arc(...head, 5+arrival*15, 0, 2*Math.PI);
+   context.strokeStyle = 'rgba(131,222,255,'+(1-arrival)*.48+')';
+   context.lineWidth = 1.6;
+   context.stroke();
+  }
+  const light = context.createRadialGradient(...head, 0, ...head, 13);
+  light.addColorStop(0, 'rgba(248,254,255,'+(1-arrival)+')');
+  light.addColorStop(.26, 'rgba(162,231,255,'+(1-arrival)*.95+')');
+  light.addColorStop(.56, 'rgba(52,184,255,'+(1-arrival)*.48+')');
+  light.addColorStop(1, 'rgba(26,160,255,0)');
+  context.fillStyle = light;
+  context.fillRect(head[0]-13, head[1]-13, 26, 26);
+ }
+
+ function schedule(delay) {
+  if (timer || request || !canPlay()) return;
+  timer = window.setTimeout(() => {
+   timer = 0;
+   if (!canPlay()) return;
+   const start = performance.now();
+   const travelTime = 1950, fadeTime = 550;
+   function frame(now) {
+    request = 0;
+    if (!canPlay()) { clear(); return; }
+    const elapsed = Math.max(0, now-start);
+    if (elapsed>=travelTime+fadeTime) {
+     clear();
+     schedule(8500);
+     return;
+    }
+    drawSignal(Math.min(1,elapsed/travelTime), Math.max(0,(elapsed-travelTime)/fadeTime));
+    request = requestAnimationFrame(frame);
+   }
+   request = requestAnimationFrame(frame);
+  },delay);
+ }
+
+ function syncSignal() {
+  if (canPlay()) { schedule(450); return; }
+  clearTimeout(timer);
+  cancelAnimationFrame(request);
+  timer = request = 0;
+  clear();
+ }
+ new ResizeObserver(() => { cropToPhoto(); syncSignal(); }).observe(hero);
+ new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; syncSignal(); }).observe(hero);
+ document.addEventListener('visibilitychange', syncSignal);
+ motion.addEventListener('change', syncSignal);
+})();
+</script>
+</body></html>
 
 
 
