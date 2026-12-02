@@ -196,7 +196,7 @@ body:has(#welcome:not([hidden])) #error{background:#742930}
 .welcome-photo{z-index:-2}
 .welcome-fiber{z-index:-1}
 @media(min-aspect-ratio:5/2){.welcome-hero{--welcome-photo-position:58% 59%}}
-@media(prefers-reduced-motion:reduce){.welcome-fiber{display:none}}
+
 .welcome-hero::before{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:linear-gradient(90deg,#0a2139 0%,rgba(10,33,57,.86) 38%,rgba(10,33,57,.16) 59%,rgba(10,33,57,0) 100%);
@@ -2335,7 +2335,7 @@ openingsPdfButton.addEventListener('click',()=>downloadProjectReport(openingsPdf
 
  let visible = false, first = -1, last = -1, timer = 0, request = 0;
  const clear = () => context.clearRect(0, 0, width, height);
- const canPlay = () => visible && !landing.hidden && !document.hidden && !motion.matches && first >= 0 && last > first;
+ const canPlay = () => visible && !landing.hidden && !document.hidden && first >= 0 && last > first;
 
  function cropToPhoto() {
   if (!hero.clientWidth || !hero.clientHeight) return;
@@ -2348,38 +2348,67 @@ openingsPdfButton.addEventListener('click',()=>downloadProjectReport(openingsPdf
   last = path.findLastIndex(within);
  }
 
+ function strokePulse(from, to, end, opacity) {
+  const start = path[from];
+  if (start[0]===end[0] && start[1]===end[1]) return;
+  const light = context.createLinearGradient(...start, ...end);
+  light.addColorStop(0, 'rgba(44,172,255,0)');
+  light.addColorStop(.65, 'rgba(56,198,255,'+opacity*.72+')');
+  light.addColorStop(1, 'rgba(207,248,255,'+opacity+')');
+  context.beginPath();
+  context.moveTo(...start);
+  for (let point=from+1; point<=to; point++) context.lineTo(...path[point]);
+  context.lineTo(...end);
+  context.lineCap = 'round';
+  context.lineJoin = 'round';
+  context.strokeStyle = light;
+  context.lineWidth = 4.5;
+  context.shadowColor = '#008eff';
+  context.shadowBlur = 12;
+  context.stroke();
+  context.shadowBlur = 0;
+ }
+
+ function glowAt(point, opacity, radius) {
+  const light = context.createRadialGradient(...point, 0, ...point, radius);
+  light.addColorStop(0, 'rgba(250,255,255,'+opacity+')');
+  light.addColorStop(.17, 'rgba(198,246,255,'+opacity+')');
+  light.addColorStop(.38, 'rgba(63,200,255,'+opacity*.86+')');
+  light.addColorStop(1, 'rgba(15,155,255,0)');
+  context.fillStyle = light;
+  context.fillRect(point[0]-radius, point[1]-radius, radius*2, radius*2);
+ }
+
  function drawSignal(progress, arrival) {
   clear();
   const index = first + (last-first)*progress;
   const base = Math.floor(index), fraction = index-base;
   const head = path[base].map((value, axis) => value + ((path[base+1]?.[axis] ?? value)-value)*fraction);
-  const tail = Math.max(first, base-13);
-  for (let point=tail; point<=base; point++) {
-   const intensity = (point-tail+1)/(base-tail+1)*(1-arrival);
-   context.beginPath();
-   context.moveTo(...path[point]);
-   context.lineTo(...(point===base?head:path[point+1]));
-   context.strokeStyle = 'rgba(108,215,255,'+intensity*.78+')';
-   context.lineWidth = 2.4;
-   context.shadowColor = '#37baff';
-   context.shadowBlur = 9;
-   context.stroke();
-  }
-  context.shadowBlur = 0;
+  const opacity = 1-arrival;
+  strokePulse(Math.max(first, base-25), base, head, opacity);
+  glowAt(head, opacity, 22);
   if (arrival && last===path.length-1) {
    context.beginPath();
-   context.arc(...head, 5+arrival*15, 0, 2*Math.PI);
-   context.strokeStyle = 'rgba(131,222,255,'+(1-arrival)*.48+')';
-   context.lineWidth = 1.6;
+   context.arc(...head, 8+arrival*18, 0, 2*Math.PI);
+   context.strokeStyle = 'rgba(148,231,255,'+opacity*.7+')';
+   context.lineWidth = 2;
    context.stroke();
   }
-  const light = context.createRadialGradient(...head, 0, ...head, 13);
-  light.addColorStop(0, 'rgba(248,254,255,'+(1-arrival)+')');
-  light.addColorStop(.26, 'rgba(162,231,255,'+(1-arrival)*.95+')');
-  light.addColorStop(.56, 'rgba(52,184,255,'+(1-arrival)*.48+')');
-  light.addColorStop(1, 'rgba(26,160,255,0)');
-  context.fillStyle = light;
-  context.fillRect(head[0]-13, head[1]-13, 26, 26);
+ }
+
+ function drawReducedSignal(position) {
+  clear();
+  // Fixed parts of the fiber light up in order using opacity alone.
+  const sections = 4;
+  const length = last-first;
+  for (let part=0; part<sections; part++) {
+   const opacity = Math.max(0, 1-Math.abs(position-part-.5));
+   if (!opacity) continue;
+   const start = first+Math.round(length*part/sections);
+   const end = first+Math.round(length*(part+1)/sections);
+   strokePulse(start, end, path[end], opacity*.85);
+   glowAt(path[end], opacity*.8, 16);
+  }
  }
 
  function schedule(delay) {
@@ -2388,17 +2417,18 @@ openingsPdfButton.addEventListener('click',()=>downloadProjectReport(openingsPdf
    timer = 0;
    if (!canPlay()) return;
    const start = performance.now();
-   const travelTime = 1950, fadeTime = 550;
+   const travelTime = 2700, fadeTime = 650;
    function frame(now) {
     request = 0;
     if (!canPlay()) { clear(); return; }
     const elapsed = Math.max(0, now-start);
     if (elapsed>=travelTime+fadeTime) {
      clear();
-     schedule(8500);
+     schedule(motion.matches ? 3000 : 2200);
      return;
     }
-    drawSignal(Math.min(1,elapsed/travelTime), Math.max(0,(elapsed-travelTime)/fadeTime));
+    if (motion.matches) drawReducedSignal(elapsed/(travelTime+fadeTime)*5-.5);
+    else drawSignal(Math.min(1,elapsed/travelTime), Math.max(0,(elapsed-travelTime)/fadeTime));
     request = requestAnimationFrame(frame);
    }
    request = requestAnimationFrame(frame);
@@ -2406,7 +2436,7 @@ openingsPdfButton.addEventListener('click',()=>downloadProjectReport(openingsPdf
  }
 
  function syncSignal() {
-  if (canPlay()) { schedule(450); return; }
+  if (canPlay()) { schedule(100); return; }
   clearTimeout(timer);
   cancelAnimationFrame(request);
   timer = request = 0;
