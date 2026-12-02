@@ -163,7 +163,7 @@ main{margin:0 auto;padding:0 clamp(12px,2.5vw,40px) 12px;max-width:1680px}
 </style><style>
 [hidden]{display:none!important}
 
-body:has(#welcome:not([hidden])){background:#0b2038}
+body:has(#welcome:not([hidden])){background:#f1f5fa}
 body:has(#welcome:not([hidden])) main{display:block;max-width:none;margin:0;padding:0;min-height:100dvh}
 body:has(#welcome:not([hidden])) main>:is(.project-header,.toolbar,#opening-load-placeholder,#opening-toast){display:none}
 body:has(#welcome:not([hidden])) main>:is(#notice,#error){
@@ -174,32 +174,21 @@ body:has(#welcome:not([hidden])) main>:is(#notice,#error){
 body:has(#welcome:not([hidden])) #notice:empty{display:none}
 body:has(#welcome:not([hidden])) #error{background:#742930}
 #welcome{
-  display:flex;flex-direction:column;min-height:100dvh;
+  display:flex;flex-direction:column;
   color:#fff;background:#0b2038;font-family:Inter,"Segoe UI",system-ui,sans-serif;
 }
 .welcome-nav{
   position:relative;z-index:2;background:#0a1d33;border-bottom:1px solid #395775;
   display:flex;align-items:center;gap:clamp(24px,8vw,120px);
-  min-height:80px;padding:10px max(24px,calc((100% - 1280px)/2));
+  min-height:56px;padding:7px max(24px,calc((100% - 1280px)/2));
 }
 .welcome-brands{display:flex;align-items:center;gap:22px;color:#fff;white-space:nowrap}
-.welcome-tigo{font-size:28px;font-weight:650;letter-spacing:-.03em}
-.welcome-jm{border-left:1px solid #46627c;padding-left:22px;font-size:19px;line-height:1.04;font-weight:700}
-.welcome-ara{color:#f45a31;font-size:35px;font-weight:750;letter-spacing:-.04em}
-.welcome-links{display:flex;align-items:center;gap:18px;min-width:0}
-.welcome-links a{display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:7px 15px;border-radius:9px;color:white;font-size:14px;font-weight:650;text-decoration:none;white-space:nowrap}
-.welcome-links a:hover{background:#ffffff19}
-.welcome-links a[aria-current=page]{color:#0b2038;background:#f0f5fb;border:0;box-shadow:none}
-.welcome-links a:not([aria-current=page]) img[src$="calendar.svg"]{filter:brightness(0) invert(1)}
-.welcome-links a[aria-current=page] img:not([src$="calendar.svg"]){filter:brightness(0) saturate(100%)}
-.welcome-help{position:relative;margin:0 0 0 auto;padding:0;border:0;flex:none}
-.welcome-help summary{display:grid;place-items:center;min-width:44px;min-height:44px;border-radius:9px;cursor:pointer;list-style:none}
-.welcome-help summary::-webkit-details-marker{display:none}
-.welcome-help summary:hover{background:#ffffff19}
-.welcome-help p{position:absolute;z-index:2;right:0;top:100%;margin:5px 0 0;width:min(236px,72vw);padding:12px;border:1px solid #54718a;border-radius:10px;background:#0b2038;color:#e2ebf4;font-size:14px}
+.welcome-tigo{font-size:24px;font-weight:650;letter-spacing:-.03em}
+.welcome-jm{border-left:1px solid #46627c;padding-left:18px;font-size:16px;line-height:1.04;font-weight:700}
+.welcome-ara{color:#f45a31;font-size:29px;font-weight:750;letter-spacing:-.04em}
 .welcome-hero{
-  position:relative;isolation:isolate;display:flex;align-items:flex-start;flex:1;
-  min-height:632px;padding:80px max(24px,calc((100% - 1240px)/2)) 78px;overflow:hidden;
+  position:relative;isolation:isolate;display:flex;align-items:flex-start;
+  min-height:510px;padding:48px max(24px,calc((100% - 1240px)/2)) 52px;overflow:hidden;
 }
 .welcome-photo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center}
 .welcome-hero::before{
@@ -207,61 +196,59 @@ body:has(#welcome:not([hidden])) #error{background:#742930}
   background:linear-gradient(90deg,#0a2139 0%,rgba(10,33,57,.86) 38%,rgba(10,33,57,.16) 59%,rgba(10,33,57,0) 100%);
 }
 .welcome-content{width:min(100%,690px)}
-.welcome-content::before{content:"";display:block;width:56px;height:6px;border-radius:3px;background:#f58a17;margin-bottom:18px}
-.welcome-content h1{margin:0;line-height:1.14;color:#fff;font-size:clamp(34px,3.55vw,51px);font-weight:750;letter-spacing:-.025em}
+.welcome-content::before{content:"";display:block;width:48px;height:5px;border-radius:3px;background:#f58a17;margin-bottom:13px}
+.welcome-content h1{margin:0;line-height:1.14;color:#fff;font-size:clamp(31px,3.22vw,46px);font-weight:750;letter-spacing:-.025em}
 .welcome-content h1 em{color:#f58a17;font-style:normal}
-.welcome-content>p{margin:8px 0 29px;color:#c6d5e4;font-size:clamp(15px,1.35vw,19px);line-height:1.52;max-width:560px}
-.welcome-upload{display:grid;grid-template-columns:minmax(0,1fr) 187px;align-items:center;gap:22px;max-width:625px;min-height:105px;padding:15px 18px;background:#f2f6fa;border-radius:16px}
-#welcome .welcome-picker{display:flex;align-items:center;gap:16px;text-align:left;min-height:73px;padding:8px 16px;background:#f7fafd;border:1px solid #c4d0dd;border-radius:10px;box-shadow:none;color:#0b2038}
+.welcome-content>p{margin:8px 0 21px;color:#c6d5e4;font-size:clamp(14px,1.22vw,17px);line-height:1.52;max-width:560px}
+.welcome-upload{display:grid;grid-template-columns:minmax(0,1fr) 170px;align-items:center;gap:12px;max-width:575px;min-height:86px;padding:10px 12px;background:#f2f6fa;border-radius:16px}
+#welcome .welcome-picker{display:flex;align-items:center;gap:16px;text-align:left;min-height:60px;padding:6px 13px;background:#f7fafd;border:1px solid #c4d0dd;border-radius:10px;box-shadow:none;color:#0b2038}
 .welcome-picker strong,.welcome-picker small{display:block}
-.welcome-picker strong{font-size:15px;font-weight:650}
+.welcome-picker strong{font-size:14px;font-weight:650}
 .welcome-picker small{margin-top:3px;color:#52667c;font-size:13px;font-weight:400}
-#welcome .welcome-load{display:flex;align-items:center;justify-content:center;gap:8px;min-height:51px;padding:8px;border-radius:9px;border:1px solid #347bc2;background:#0757ac;color:white;box-shadow:none;font-size:15px;font-weight:650}
+#welcome .welcome-load{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:7px;border-radius:9px;border:1px solid #347bc2;background:#0757ac;color:white;box-shadow:none;font-size:15px;font-weight:650}
 #welcome .welcome-picker:hover{background:#e8f1fa}
 #welcome .welcome-load:hover{background:#064886}
 #welcome[aria-busy=true] .welcome-load{opacity:.7}
 #welcome[aria-busy=true] .welcome-load::after{content:"";width:12px;height:12px;border-radius:50%;border:2px solid #fff9;border-right-color:transparent;animation:welcome-loading .75s linear infinite}
 @keyframes welcome-loading{to{transform:rotate(1turn)}}
-.welcome-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;max-width:645px;margin:35px 0 0;padding:0;list-style:none}
-.welcome-shortcuts a{display:flex;align-items:center;gap:15px;min-height:81px;padding:10px 18px;background:#17344ee6;border:1px solid #487396;border-radius:14px;color:#fff;text-decoration:none;font-size:15px;line-height:1.37}
+.welcome-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;max-width:575px;margin:20px 0 0;padding:0;list-style:none}
+.welcome-shortcuts a{display:flex;align-items:center;gap:10px;min-height:66px;padding:8px 12px;background:#17344ee6;border:1px solid #487396;border-radius:14px;color:#fff;text-decoration:none;font-size:14px;line-height:1.27}
 .welcome-shortcuts a:hover{background:#214968;border-color:#85badf}
-.welcome-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;z-index:1;margin:-20px 0 0;padding:32px max(24px,calc((100% - 1110px)/2));min-height:118px;border-radius:32px 32px 0 0;background:#f1f5fa;color:#0b2038;list-style:none}
+.welcome-shortcuts a[aria-current=page]{background:#203f5a;border-color:#9cc9ec}
+.welcome-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;z-index:1;margin:-14px 0 0;padding:18px max(24px,calc((100% - 1110px)/2));min-height:84px;border-radius:23px 23px 0 0;background:#f1f5fa;color:#0b2038;list-style:none}
 .welcome-benefits li{display:flex;align-items:center;gap:16px;padding-inline:11px;min-width:0}
 .welcome-benefits li+li{border-left:1px solid #cbd5e1;padding-inline-start:28px}
-.welcome-benefits strong{display:block;font-size:18px;line-height:1.26}
-.welcome-benefits small{display:block;margin-top:3px;color:#53677c;font-size:14px}
+.welcome-benefits strong{display:block;font-size:16px;line-height:1.26}
+.welcome-benefits small{display:block;margin-top:3px;color:#53677c;font-size:13px}
 #welcome img:not(.welcome-photo){flex:none}
 #welcome :is(a,button,summary):focus-visible{outline:3px solid #39a7fa;outline-offset:3px}
 @media(max-width:1150px){
- .welcome-nav{min-height:68px;gap:18px}
+ .welcome-nav{min-height:54px;gap:18px}
  .welcome-brands{gap:15px}.welcome-tigo{font-size:23px}.welcome-jm{font-size:16px;padding-left:15px}.welcome-ara{font-size:29px}
- .welcome-links{gap:4px}.welcome-links a{padding-inline:10px}
- .welcome-hero{padding-top:clamp(45px,5.5vw,76px);min-height:clamp(545px,58vw,632px);padding-inline:6vw}
+ .welcome-hero{padding-top:clamp(32px,4.2vw,48px);min-height:470px;padding-inline:6vw}
 }
 @media(max-width:785px){
  .welcome-nav{flex-wrap:wrap;row-gap:6px}
- .welcome-links{order:3;width:100%;flex-wrap:wrap}
  .welcome-hero::before{background:linear-gradient(90deg,#0a2139 3%,#0a2139de 58%,#0a213974 100%)}
  .welcome-photo{object-position:64% center}
- .welcome-benefits{padding:24px 18px;gap:12px}.welcome-benefits li+li{padding-inline-start:12px}
+ .welcome-benefits{padding:16px 18px;gap:12px}.welcome-benefits li+li{padding-inline-start:12px}
  .welcome-benefits strong{font-size:15px}.welcome-benefits small{font-size:12px}
 }
 @media(max-width:540px){
  .welcome-nav{padding:8px 14px}.welcome-brands{gap:9px}.welcome-tigo{font-size:20px}.welcome-jm{font-size:14px;padding-left:9px}.welcome-ara{font-size:25px}
- .welcome-links{gap:4px}.welcome-links a{padding:5px 6px;gap:4px;min-height:40px;font-size:11px}
- .welcome-hero{padding:43px 16px 48px;min-height:0}
+ .welcome-hero{padding:27px 16px 32px;min-height:0}
  .welcome-hero::before{background:linear-gradient(90deg,#0a2139ed,#0a2139ad),linear-gradient(0deg,#0a2139b8,transparent)}
- .welcome-content h1{font-size:clamp(28px,8.2vw,39px)}
- .welcome-content>p{margin:10px 0 21px}
+ .welcome-content h1{font-size:clamp(26px,7.6vw,35px)}
+ .welcome-content>p{margin:8px 0 15px}
  .welcome-copy-break{display:none}
  .welcome-upload{grid-template-columns:minmax(0,1fr);gap:8px;padding:9px}
  #welcome .welcome-picker{min-height:58px;padding-inline:10px}
  #welcome .welcome-load{min-height:44px}
- .welcome-shortcuts{gap:6px;margin-top:17px}
- .welcome-shortcuts a{flex-direction:column;align-items:flex-start;gap:5px;min-height:82px;font-size:12px;padding:8px 5px;overflow-wrap:anywhere}
+ .welcome-shortcuts{gap:6px;margin-top:13px}
+ .welcome-shortcuts a{flex-direction:column;align-items:flex-start;gap:4px;min-height:73px;font-size:12px;padding:6px 5px;overflow-wrap:anywhere}
  .welcome-shortcuts a br{display:none}
  .welcome-benefits{grid-template-columns:minmax(0,1fr);gap:0;margin-top:-12px;padding:12px 16px;border-radius:20px 20px 0 0}
- .welcome-benefits li,.welcome-benefits li+li{min-height:56px;border-left:0;padding-inline:0}
+ .welcome-benefits li,.welcome-benefits li+li{min-height:50px;border-left:0;padding-inline:0}
  .welcome-benefits li+li{border-top:1px solid #cbd5e1}
 }
 @media(prefers-reduced-motion:reduce){#welcome[aria-busy=true] .welcome-load::after{animation:none}}
@@ -666,15 +653,7 @@ function jmIcon(name){return '<svg class="jm-icon" viewBox="0 0 24 24" aria-hidd
   <div class="welcome-brands" aria-label="Tigo Business, Jerónimo Martins y ara">
     <span class="welcome-tigo">tigo business</span><span class="welcome-jm">Jerónimo<br>Martins</span><span class="welcome-ara">ara</span>
   </div>
-  <nav class="welcome-links" aria-label="Vistas del proyecto">
-    <a href="#cronograma"><img src="assets/hero/calendar.svg" alt="">Cronograma</a>
-    <a href="#aperturas"><img src="assets/hero/layers.svg" alt="">Aperturas</a>
-    <a href="#riesgos"><img src="assets/hero/shield.svg" alt="">Matriz de riesgos</a>
-  </nav>
-  <details class="welcome-help">
-    <summary aria-label="Ayuda para cargar el archivo"><img src="assets/hero/info.svg" alt=""></summary>
-    <p>Selecciona el Excel de seguimiento JM. La vista que elijas se abrirá cuando termine la carga.</p>
-  </details>
+
 </div>
 <div class="welcome-hero">
   <img class="welcome-photo" src="assets/hero/tienda-ara.png" alt="" fetchpriority="high">
@@ -685,11 +664,11 @@ function jmIcon(name){return '<svg class="jm-icon" viewBox="0 0 24 24" aria-hidd
       <button class="welcome-picker" id="welcome-picker" type="button"><img src="assets/hero/upload.svg" alt=""><span><strong>Selecciona el archivo de seguimiento</strong><small>Formato Excel (.xlsx)</small></span></button>
       <button class="welcome-load" id="welcome-choose" type="button"><img src="assets/hero/folder.svg" alt="">Cargar archivo</button>
     </div>
-    <ul class="welcome-shortcuts">
+    <nav aria-label="Elige la vista que se abrirá al cargar"><ul class="welcome-shortcuts">
       <li><a href="#cronograma"><img src="assets/hero/chart.svg" alt=""><span>Avance del<br> proyecto</span></a></li>
       <li><a href="#aperturas"><img src="assets/hero/pin.svg" alt=""><span>Estado de<br> aperturas</span></a></li>
       <li><a href="#riesgos"><img src="assets/hero/alert.svg" alt=""><span>Riesgos y<br> seguimiento</span></a></li>
-    </ul>
+    </ul></nav>
   </div>
 </div>
 <ul class="welcome-benefits">
