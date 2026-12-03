@@ -17,6 +17,112 @@ button{border:1px solid #28417d;border-radius:9px;background:var(--blue);color:w
 .iso-art{position:relative;width:clamp(80px,11vw,142px);flex:none;max-width:100%}.iso-art>svg{position:absolute;inset:0;width:100%;height:100%;display:block;margin:0}.iso-empty{filter:grayscale(1);opacity:.24}.iso-color{clip-path:inset(var(--unfilled) 0 0 0)}.building-scene{flex-wrap:wrap;align-items:center;justify-content:space-around;gap:12px;background:radial-gradient(ellipse at center,#fff,#eef4fc);min-height:142px}.iso-panel,.gauge-visual{display:flex;gap:20px;align-items:center}.iso-panel>div:last-child{flex:1}.gauge-visual{flex-wrap:wrap;justify-content:center;gap:5px}.gauge-visual .iso-art{width:74px}.gauge-visual>svg{max-width:100%;margin:0}.gauge .iso-art path{stroke:revert-layer;fill:revert-layer;stroke-width:revert-layer}.gauge .iso-art path[fill="none"]{fill:none;stroke:#419cc8;stroke-width:4}
 @media(prefers-reduced-motion:no-preference){.in-view .iso-color{animation:iso-fill 950ms cubic-bezier(.2,.7,.25,1) both}@keyframes iso-fill{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(var(--unfilled) 0 0 0)}}}
 
+/* Seguimiento ejecutivo de Aperturas */
+#content .recovery-dashboard{gap:16px}
+#content .recovery-panel{padding:clamp(14px,2vw,24px);border:1px solid #dce4ee;border-radius:15px;box-shadow:0 2px 9px #173a5210;background:#fff;min-width:0}
+.recovery-dashboard{--recovery-blue:#0057b8;--recovery-navy:#06264b;--recovery-muted:#50657a;--recovery-real:#08786e;--recovery-border:#dce4ee}
+.recovery-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;margin-bottom:14px}
+.recovery-dashboard .recovery-heading h2{margin:0;display:flex;gap:9px;align-items:center;color:var(--recovery-navy);font-size:clamp(18px,2vw,23px);line-height:1.2}
+.recovery-heading h2{scroll-margin-top:118px}
+.recovery-heading h2 .jm-icon{width:21px;height:21px;color:var(--recovery-blue);flex:none}
+.recovery-dashboard .recovery-heading p{margin:5px 0 0;color:var(--recovery-muted);font-size:13px}
+.recovery-dashboard .opening-time-switch{width:max-content;max-width:100%}
+.recovery-dashboard .opening-time-switch button{min-height:38px;padding:4px 12px;white-space:normal}
+.recovery-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.recovery-dashboard .recovery-kpi{--recovery-tone:#0057b8;display:grid;align-content:start;justify-items:start;text-align:left;gap:5px;min-height:96px;min-width:0;color:#263e5b;border:1px solid #dce7f2;border-top:3px solid var(--recovery-tone);background:#f5f9fe;border-radius:8px;padding:8px 10px;box-shadow:none}
+.recovery-dashboard .recovery-kpi[data-tone=late]{--recovery-tone:#a42d45;background:#fdf4f5}
+.recovery-dashboard .recovery-kpi[data-tone=open]{--recovery-tone:#86510f;background:#fffaf1}
+.recovery-dashboard .recovery-kpi[data-tone=missing]{--recovery-tone:#52677e;background:#f3f6fa}
+.recovery-kpi span{font-size:12px;font-weight:720;line-height:1.25}
+.recovery-kpi strong{color:var(--recovery-tone);font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
+.recovery-kpi small{font-size:11px;color:#435971;line-height:1.22}
+.recovery-dashboard button.recovery-kpi:hover,.recovery-dashboard button.recovery-bar:hover,.recovery-dashboard button[aria-pressed=true].recovery-kpi,.recovery-dashboard button[aria-pressed=true].recovery-bar{background:#eaf3fe;border-color:#76a5d3;color:#10243e}
+.recovery-dashboard button.recovery-kpi:hover{border-top-color:var(--recovery-tone)}
+.recovery-dashboard .recovery-secondary{min-height:38px;padding:4px 10px;box-shadow:none;background:#edf3f8;border-color:#d3dfed;color:#233e5b;font-size:12px}
+.recovery-dashboard .recovery-secondary[aria-pressed=true]{background:#dcecff;border-color:#77a9dc}
+.recovery-legend{display:flex;flex-wrap:wrap;gap:5px 17px;font-size:12px;color:#445c73;margin:13px 0 3px}
+.recovery-legend span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--recovery-real)}
+.recovery-legend .plan::before{background:#dfeaf7;border:1px dashed #2c6cad}
+.recovery-period-grid{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:8px;align-items:start}
+.recovery-period{display:grid;gap:4px;justify-items:center;min-width:0;text-align:center;font-size:12px;color:#334c68}
+.recovery-period-pair{display:flex;justify-content:center;gap:5px;width:100%;height:104px;border-bottom:1px solid #cddcea;background:repeating-linear-gradient(to top,#ecf1f6 0 1px,transparent 1px 30px)}
+.recovery-period-pair .recovery-period-col{position:relative;display:flex;min-width:0;width:clamp(20px,4vw,47px);height:100%;justify-content:flex-end;align-items:center;flex-direction:column;background:transparent;border:0;box-shadow:none;color:#285075;margin:0;padding:2px 0 0;gap:3px;font-size:11px;font-weight:700}
+.recovery-period-col i{height:calc(var(--column) * .75);width:85%;border-radius:4px 4px 0 0;background:var(--recovery-real)}
+.recovery-period-col.plan i{background:#dfeaf7;border:1px dashed #2c6cad;border-bottom:0}
+.recovery-period-col i[style="--column:0%"]{display:none}
+.recovery-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.recovery-window-list,.recovery-reading{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;margin-top:11px;color:#3c5670;font-size:12px}
+.recovery-window-list{padding:7px 9px;border:1px solid #dce8f6;background:#f1f7fd;border-radius:8px}
+.recovery-window-list span b{margin-left:4px;color:#0f508c}
+.recovery-dashboard .recovery-note,.recovery-disclosure p{color:#496179;font-size:12px;line-height:1.5;margin:10px 0 0}
+.recovery-disclosure{margin-top:10px}
+.recovery-disclosure summary{font-size:13px;font-weight:700;color:#194d7c;padding:7px 0;cursor:pointer}
+.recovery-period-table{margin-top:5px}
+.recovery-period-table :is(th,td){font-size:12px;text-align:center;min-width:70px}
+.recovery-period-table th[scope=row]{font-weight:600}
+.recovery-history-form,.recovery-detail-controls{display:flex;align-items:flex-end;flex-wrap:wrap;gap:10px;margin:10px 0}
+.recovery-dashboard :is(.recovery-history-form,.recovery-detail-controls) label{display:grid;gap:4px;color:#334e6a;font-size:12px;font-weight:620}
+.recovery-dashboard .recovery-detail-controls label:first-child{flex:1;max-width:410px}
+.recovery-dashboard :is(input,select){min-height:39px;max-width:100%;box-sizing:border-box;padding:6px 9px;border:1px solid #bdcedf;border-radius:7px;background:#fff;color:#10243e;font:inherit}
+.recovery-dashboard :is(input,select):focus-visible{outline:2px solid #1684d6;outline-offset:1px}
+.recovery-dashboard :is([data-recovery-reset],[data-recovery-page],.recovery-history-form button){min-height:38px;padding:4px 11px;border:1px solid #c4d8eb;border-radius:7px;background:#eef5fd;color:#174c7b;box-shadow:none;font-size:12px}
+.recovery-dashboard :is([data-recovery-reset],[data-recovery-page],.recovery-history-form button):hover{background:#e0efff;color:#06264b}
+.recovery-backlog-grid{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.29fr);gap:20px}
+.recovery-backlog-grid section{min-width:0}
+.recovery-backlog-grid h3{font-size:15px;color:#163c60;margin:0 0 8px}
+.recovery-stack{display:flex;width:100%;min-height:9px;background:#e6eef7;border-radius:4px;overflow:hidden;margin-bottom:7px}
+.recovery-backlog-grid [data-tone=client]{--recovery-series:#1684b5}
+.recovery-backlog-grid [data-tone=commercial]{--recovery-series:#7356aa}
+.recovery-backlog-grid [data-tone=managing]{--recovery-series:#0057b8}
+.recovery-backlog-grid [data-tone=unassigned]{--recovery-series:#6e7d90}
+.recovery-stack span{background:var(--recovery-series)}
+.recovery-bars{display:grid;gap:3px}
+.recovery-dashboard .recovery-bar{position:relative;display:grid;grid-template-columns:minmax(85px,1.35fr) minmax(22px,1fr) 3.1ch minmax(38px,6ch);align-items:center;gap:6px;width:100%;min-height:37px;padding:4px 6px;color:#1e3f60;background:white;border:1px solid transparent;border-radius:6px;text-align:left;box-shadow:none;font-size:12px;line-height:1.25}
+.recovery-dashboard .recovery-bar:nth-child(odd){background:#f4f8fc}
+.recovery-bar strong,.recovery-bar small{text-align:right;font-variant-numeric:tabular-nums}
+.recovery-bar small{white-space:nowrap;color:#496179;font-size:11.5px}
+.recovery-bar-track{height:8px;border-radius:5px;background:#e3edf7}
+.recovery-bar-track i{display:block;height:100%;border-radius:inherit;background:var(--recovery-series,#357bc2)}
+.recovery-sites-table{table-layout:fixed;width:100%;border-collapse:collapse}
+.recovery-sites-table :is(th,td){padding:8px 7px;overflow-wrap:anywhere;text-align:left;vertical-align:top;font-size:12px;color:#203e5c}
+.recovery-sites-table th{background:#eaf2fa;color:#163b62}
+.recovery-sites-table tr:nth-child(even){background:#f5f9fd}
+.recovery-sites-table :is(th,td):nth-child(1){width:21%}
+.recovery-sites-table :is(th,td):nth-child(2){width:16%}
+.recovery-sites-table :is(th,td):nth-child(3){width:19%}
+.recovery-sites-table :is(th,td):nth-child(4){width:17%}
+.recovery-sites-table small{display:block;color:#4f6479;margin-top:3px;font-size:11.5px}
+.recovery-sites-table .recovery-late{color:#a42d45;font-weight:680}
+.recovery-dashboard .recovery-site-name{position:relative;padding:0 2px;margin:0;text-align:left;font-size:12px;line-height:1.3;color:#0055a0;text-decoration:underline;text-underline-offset:2px;background:none;border:0;box-shadow:none}
+.recovery-comment{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.recovery-dashboard :is(.recovery-bar,.recovery-site-name,.recovery-period-col){position:relative}
+.recovery-dashboard :is(.recovery-bar,.recovery-site-name,.recovery-period-col)>.opening-tooltip{position:absolute;z-index:4;bottom:calc(100% + 5px);top:auto;left:0;right:auto;width:max-content;max-width:min(290px,75vw);white-space:normal;text-align:left;overflow-wrap:anywhere;line-height:1.35}
+.recovery-dashboard :is(.recovery-bar,.recovery-site-name,.recovery-period-col):is(:hover,:focus-visible)>.opening-tooltip{opacity:1;visibility:visible}
+.recovery-detail-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;color:#456078;font-size:12px}
+.recovery-detail-foot div{display:flex;gap:5px}
+.recovery-empty{padding:15px;color:#496179}
+.recovery-original{white-space:pre-wrap;overflow-wrap:anywhere}
+.recovery-site-body{padding-top:10px}
+.recovery-site-body h3{font-size:16px;margin:16px 0 2px}
+.recovery-site-body dl{padding-bottom:12px;border-bottom:1px solid #dce4ee}
+@media(max-width:1000px){.recovery-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){
+ .recovery-backlog-grid{grid-template-columns:minmax(0,1fr);gap:15px}
+ .recovery-sites-table,.recovery-sites-table tbody,.recovery-sites-table tr,.recovery-sites-table td{display:block;width:100%}
+ .recovery-sites-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .recovery-sites-table tr{border:1px solid #dce4ee;border-radius:9px;margin-bottom:7px;padding:5px 9px}
+ .recovery-sites-table td:nth-child(n){width:auto;padding:4px 2px;border:0}
+ .recovery-sites-table td:not(:first-child)::before{content:attr(data-label);display:block;color:#48647e;font-size:11px;font-weight:700}
+ .recovery-sites-table .recovery-site-name{min-height:37px}
+}
+@media(max-width:480px){
+ .recovery-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .recovery-period-pair{height:85px}
+ .recovery-period-grid{gap:2px}
+ .recovery-period>strong{font-size:10px;overflow-wrap:anywhere}
+ .recovery-detail-controls>label{width:100%;max-width:none}
+}
+
 </style><style>
 :root{--surface-outline:#d6e0ed;--ink-secondary:#425777}
 body{background:linear-gradient(135deg,#f8faff 0,#eef3fa 62%,#f6f9fc 100%) fixed}
@@ -414,15 +520,6 @@ main .project-header .client-logo{display:block;flex:none;width:clamp(136px,16vw
 .opening-chart-board .opening-timing-item:hover{background:var(--age-tint)}
 .opening-timing-item span:before{content:'';display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:4px}
 .opening-timing-item strong{color:#173a52;font-size:19px;padding-left:11px}
-.opening-week{border-top:1px solid #d9e4ed;margin-top:8px;padding-top:9px}
-.opening-week h3{font-size:16px;color:#173a52}
-.opening-week .opening-chart-heading strong{color:#08766e;font-size:12px}
-.opening-week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:8px}
-.opening-chart-board .opening-week-day{height:112px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:2px 0 0;background:white;color:#36566c;border:1px solid transparent;font-size:11px}
-.opening-chart-board .opening-week-day:hover{background:#e9f4f1;border-color:#beded8}
-.opening-week-column{height:70px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;border-bottom:1px solid #c7d9e5;margin-bottom:4px}
-.opening-week-column span{color:#0d6059;font-weight:700;line-height:16px}
-.opening-week-column i{display:block;flex:none;width:55%;max-width:38px;max-height:54px;background:#369b8d;border-radius:5px 5px 0 0}
 .opening-chart-fill{animation:opening-appear 220ms ease-out both}
 @keyframes opening-appear{from{opacity:0}to{opacity:1}}
 .opening-dashboard button:focus-visible,.opening-sites button:focus-visible{outline:2px solid #206fa9;outline-offset:2px}
@@ -510,16 +607,8 @@ body[data-view=aperturas] #notice:not(:empty){margin:1px 0;font-size:11px;min-he
 .opening-timing-item>span:first-child{display:flex;align-items:center;gap:4px;font-size:12px}
 .opening-timing-item .jm-icon{width:14px;height:14px}.opening-timing-item strong{padding-left:18px;font-size:20px}
 .opening-chart-board .opening-timing-item:hover{border-color:var(--age-color)}
-.opening-week{padding:14px;border-top:1px solid var(--tigo-border);margin:0}
-.opening-week p strong{color:#076961}
-.opening-week-grid{margin-top:14px}
-.opening-chart-board .opening-week-day{height:154px;position:relative}
-.opening-week-column{height:116px;background:repeating-linear-gradient(to top,#e1ecf2 0 1px,transparent 1px 28px)}
-.opening-week-column i{max-height:none;background:var(--tigo-teal)}
 .opening-stage-bar,.opening-timing-item{position:relative}
 .opening-tooltip{display:none;position:absolute;z-index:3;bottom:calc(100% - 2px);left:50%;transform:translateX(-50%);padding:6px 8px;border-radius:7px;background:var(--tigo-navy);color:white;font-size:12px;font-weight:500;line-height:1.3;width:max-content;max-width:min(240px,80vw);white-space:normal;text-align:left;pointer-events:none}
-.opening-week-day:nth-child(-n+2) .opening-tooltip{left:0;transform:none}
-.opening-week-day:nth-last-child(-n+2) .opening-tooltip{right:0;left:auto;transform:none}
 .opening-chart-board button:focus-visible>.opening-tooltip{display:block}
 @media(hover:hover){.opening-chart-board button:hover>.opening-tooltip{display:block}}
 .opening-site-filters{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:8px;padding:12px 0;border-bottom:1px solid var(--tigo-border);background:white}
@@ -540,7 +629,6 @@ body[data-view=aperturas][data-workbook-busy] #sync .jm-icon,body[data-view=aper
 @keyframes tigo-loading{from{opacity:.45}to{opacity:1}}
 @media(max-width:1080px){
  .opening-chart-board>.card{grid-column:span 6}
- .opening-chart-board>.opening-week{grid-column:span 12}
 }
 @media(max-width:760px){
  .opening-dashboard .opening-gauge{grid-template-columns:68px minmax(0,1fr);padding:16px 12px 10px;gap:0 8px}
@@ -549,7 +637,7 @@ body[data-view=aperturas][data-workbook-busy] #sync .jm-icon,body[data-view=aper
  .opening-banner-numbers button{padding:3px 6px}.opening-banner-numbers button:first-child{border-left:0}
 }
 @media(max-width:600px){
- .opening-chart-board>.card,.opening-chart-board>.opening-week{grid-column:span 12}
+ .opening-chart-board>.card{grid-column:span 12}
  .opening-chart-board{gap:9px}
  .opening-dashboard .opening-gauge h2{font-size:17px}
  body[data-view=aperturas] .project-header{top:0}
@@ -575,7 +663,6 @@ body[data-view=aperturas][data-workbook-busy] #sync .jm-icon,body[data-view=aper
 .opening-chart-board .opening-chart-fill,.opening-chart-board .opening-time-segments i{animation:none}
 @media(prefers-reduced-motion:no-preference){
  .opening-stage-bars[data-chart-entered] .opening-chart-fill{transform-origin:left center;animation:tigo-bar-enter 620ms cubic-bezier(.2,.7,.25,1) both;animation-delay:var(--opening-delay,0ms)}
- .opening-week-grid[data-chart-entered] .opening-chart-fill,.opening-time-segments[data-chart-entered] i{animation:tigo-chart-enter 610ms cubic-bezier(.2,.7,.25,1) both;animation-delay:var(--opening-delay,0ms)}
  .opening-time-segments[data-chart-entered]{animation:tigo-line-enter 540ms cubic-bezier(.2,.7,.25,1) both}
  @keyframes tigo-bar-enter{from{opacity:.08;transform:scaleX(.9)}to{opacity:1;transform:scaleX(1)}}
  @keyframes tigo-chart-enter{from{opacity:.08}to{opacity:1}}
@@ -583,7 +670,6 @@ body[data-view=aperturas][data-workbook-busy] #sync .jm-icon,body[data-view=aper
 }
 @media(prefers-reduced-motion:reduce){
  .opening-stage-bars[data-chart-entered] .opening-chart-fill,
- .opening-week-grid[data-chart-entered] .opening-chart-fill,
  .opening-time-segments[data-chart-entered] i{
   animation:tigo-chart-fade 520ms ease-out both !important;
   animation-delay:var(--opening-delay,0ms) !important;
@@ -593,6 +679,44 @@ body[data-view=aperturas][data-workbook-busy] #sync .jm-icon,body[data-view=aper
   100%{opacity:1}
  }
 }
+</style>
+<style id="aperturas-san-marino">
+body[data-view=aperturas]{background:#f4f6fb}
+#content .sm-board{--recovery-blue:#315a98;--recovery-navy:#233657;--recovery-muted:#435672;--recovery-real:#4070b0;--recovery-border:#cad8ed;display:grid;gap:12px;color:#17233a}
+#content .sm-board .recovery-panel{background:#fff;border:1px solid #cad8ed;box-shadow:none;border-radius:12px;padding:15px 18px;margin:0}
+.sm-board .opening-gauge{background-color:#233657}
+.sm-board .opening-ring-fill{stroke:#9bb7de}
+.sm-board button:focus-visible{outline:3px solid #4070b0;outline-offset:2px}
+.sm-board .sm-top,.sm-board .sm-main,.sm-board .sm-right{display:grid;gap:12px;align-items:stretch;min-width:0}
+.sm-board .sm-top{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sm-board .sm-main{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start}
+.sm-board .sm-right{gap:10px}
+.sm-board .sm-stat{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 15px;padding:14px 17px;border:1px solid #cad8ed;border-radius:11px;color:#233657;background:#fff;text-align:left;box-shadow:none;min-width:0}
+.sm-stat b{grid-row:span 2;font-size:clamp(26px,2.4vw,38px);line-height:1;font-variant-numeric:tabular-nums}.sm-board .sm-stat:first-child small{color:#e7ecf7}.sm-stat strong{font-size:14px}.sm-stat small{font-size:12px}
+.sm-board .sm-stat:first-child{background:#28487c;color:#fff;border-color:#28487c}.sm-board .sm-stat:nth-child(2){background:#e7ecf7}
+.sm-board .sm-stat:hover{box-shadow:inset 0 0 0 2px #9bb7de}
+.sm-board .recovery-heading{margin:0 0 9px;gap:5px 10px;align-items:center}
+.sm-board .recovery-heading h2{font-size:clamp(17px,1.6vw,21px);letter-spacing:-.45px}
+.sm-board .sm-switch{display:inline-flex;background:#e7ecf7;padding:3px;border-radius:8px}
+.sm-board .sm-switch button{border:0;background:transparent;color:#28487c;border-radius:6px;min-height:32px;padding:4px 9px;font-size:12px;box-shadow:none}
+.sm-board .sm-switch [aria-pressed=true]{color:white;background:#315a98}
+.sm-board .sm-horizon,.sm-board .sm-owner{appearance:none;background:white;border:0;border-top:1px solid #e7ecf7;width:100%;display:grid;align-items:center;color:#233657;box-shadow:none;border-radius:0;text-align:left;gap:10px;padding:8px 4px;min-height:40px}
+.sm-board .sm-horizon{grid-template-columns:minmax(0,1fr) auto 3ch}
+.sm-horizon span small,.sm-owner small{display:block;color:#495e7c;font-size:12px;line-height:1.4}.sm-horizon span b,.sm-owner b{font-size:14px}.sm-horizon em{font-size:12px;font-style:normal;background:#e7ecf7;color:#28487c;padding:3px 7px;border-radius:5px}.sm-horizon strong,.sm-owner strong{text-align:right;font-size:17px}
+.sm-board .sm-owner{grid-template-columns:minmax(100px,1fr) minmax(36px,.6fr) 3ch}.sm-owner i{height:6px;background:#e7ecf7;display:block;border-radius:4px}.sm-owner i i{background:#4070b0;transform-origin:left}
+.sm-board :is(.sm-horizon,.sm-owner):hover{background:#f4f6fb}
+.sm-board .sm-foot,.sm-board .sm-minor{font-size:12px;color:#435672;margin:8px 0 0;line-height:1.4}
+.sm-board .sm-minor{border:0;background:#e7ecf7;border-radius:6px;padding:6px 9px;box-shadow:none;color:#28487c}
+.sm-board .sm-period-callout{padding:9px 11px;margin:4px 0 6px;background:#e7ecf7;color:#253f67;border-radius:7px;font-size:13px}
+.sm-board .sm-agenda{margin:5px 0 12px;display:grid;row-gap:3px}
+.sm-board .sm-axis,.sm-board .sm-line{display:grid;grid-template-columns:95px repeat(9,minmax(0,1fr));align-items:center;gap:1px}
+.sm-axis{font-size:11px;color:#435672;text-align:center}.sm-axis span:first-child{text-align:left}
+.sm-line{background:#f4f6fb}.sm-line small{font-size:12px;background:white;line-height:25px;color:#253f67}.sm-line i{display:block;border-radius:4px;background:#4070b0;color:white;font:600 12px/22px "Segoe UI",sans-serif;text-align:center}.sm-line:last-child i{background:#28487c}
+.sm-weeks{display:flex;align-items:flex-end;gap:7px;height:82px;margin-top:7px;border-bottom:1px solid #cad8ed}.sm-board .sm-week{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;background:none;border:0;box-shadow:none;color:#253f67;padding:0;border-radius:0}.sm-week i{display:block;width:45%;background:#4070b0;border-radius:3px 3px 0 0;transform-origin:bottom}.sm-week b{font-size:13px}.sm-week span{font-size:11px;color:#435672;white-space:nowrap}
+.sm-board details>summary{color:#28487c;cursor:pointer}.sm-board .sm-detail>summary{font-size:15px;font-weight:650}.sm-board .sm-detail[open]>summary{margin-bottom:12px}
+@media(prefers-reduced-motion:no-preference){.sm-owner i i{animation:sm-grow-x 700ms ease-out both}.sm-week i{animation:sm-grow-y 700ms ease-out both}.sm-line i{animation:sm-wipe 850ms ease-out both}@keyframes sm-grow-x{from{transform:scaleX(0)}}@keyframes sm-grow-y{from{transform:scaleY(0)}}@keyframes sm-wipe{from{clip-path:inset(0 100% 0 0)}}}
+@media(max-width:850px){.sm-board .sm-main{grid-template-columns:1fr}.sm-board .sm-top{gap:7px}.sm-board .sm-stat{display:flex;align-items:flex-start;flex-direction:column;padding:10px;gap:4px}}
+@media(max-width:550px){.sm-board .sm-top{grid-template-columns:1fr}.sm-board .sm-stat{display:grid;grid-template-columns:50px 1fr;gap:0 8px}.sm-stat b{grid-row:span 2}.sm-board .sm-axis,.sm-board .sm-line{grid-template-columns:77px repeat(9,minmax(0,1fr))}.sm-board .sm-horizon{gap:5px}.sm-board .sm-horizon em{font-size:11px;padding:2px 4px}}
 </style></head>
 <body><a class="skip" href="#view">Ir al contenido</a>
 <!-- Lucide Icons
@@ -1051,28 +1175,229 @@ function openingDays(date,today){
  return date?(today-timestamp(date))/xlsxDayMs:null;
 }
 
-const openingDelayRules=[
- {id:'installation',label:'Instalación',range:'< 5 días',days:4,bound:'Hasta',tone:'recent',status:/^(?:en )?instalacion$/},
- {id:'construction',label:'Construcción y reparación',range:'< 10 días',days:9,bound:'Hasta',tone:'recent',status:/^(?:en )?(?:construccion(?: empalmeria)?|reparacion(?: infraestructura)?)$/},
- {id:'design',label:'Diseño',range:'> 20 días',days:21,bound:'Desde',tone:'watch',status:/^(?:en )?diseno$/},
- {id:'pending',label:'Back, Comercial, Permisos y OS',range:'> 30 días',days:31,bound:'Desde',tone:'late',status:/^(?:pend(?:iente)? (?:back|os|comercial (?:factibilidad|pedido))|(?:en )?permisos)$/}
+/* Análisis de aperturas: una sola fuente para pantalla y PDF. */
+const recoveryRules=[
+ {id:'installation',label:'Menos de 5 días',status:'En instalación',days:5,open:false,tone:'near',pattern:/^(?:en )?instalacion(?: habilitacion canal)?$/},
+ {id:'construction',label:'Menos de 10 días',status:'Construcción y reparación',days:10,open:false,tone:'near',pattern:/^(?:en )?(?:construccion(?: empalmeria)?|reparacion(?: infraestructura)?)$/},
+ {id:'design',label:'Más de 20 días',status:'Diseño',days:20,open:true,tone:'open',pattern:/^(?:en )?diseno$/},
+ {id:'pending',label:'Más de 30 días',status:'Back, comercial, permisos y OS',days:30,open:true,tone:'open',pattern:/^(?:pend(?:iente)? (?:back|os|comercial (?:factibilidad|pedido))|(?:en )?permisos(?: electrificadoras y o entes municipales)?)$/}
 ];
+const recoveryResponsibility={client:'Pendiente Cliente',commercial:'Pendiente Comercial',managing:'En gestión',unassigned:'Sin categorizar'};
+const recoveryHistoryKey='jm-openings-weekly-v1';
+const recoveryDayMs=86400000;
+const recoveryFmt=(value)=>value==null?'—':number(value);
 
-function openingDelays(openings,today=excelToday()){
- const cutoff=timestamp(today);
- const overdue=openings.active.map(row=>({...row,days:openingDays(row.date,cutoff)}))
-  .filter(row=>row.days>0).sort((a,b)=>b.days-a.days);
- const groups=Object.fromEntries(openingDelayRules.map(rule=>[rule.id,[]]));
- groups.unclassified=[];
- for(const row of overdue){
-  const rule=openingDelayRules.find(rule=>rule.status.test(openingStatusKey(row.status)));
-  const date=rule?new Date(cutoff+rule.days*xlsxDayMs).toISOString().slice(0,10):null;
-  row.estimate=rule?rule.bound+' '+dayLabel(date,true):'Por definir';
-  groups[rule?.id||'unclassified'].push(row);
+const recoveryPct=(value,total)=>total?percent(value/total):'—';
+const recoveryIso=(date)=>date.toISOString().slice(0,10);
+function recoveryDate(year,month,day){
+ if(year<1900||year>2200||month<1||month>12||day<1||day>31) return null;
+ const date=recoveryIso(new Date(Date.UTC(year,month-1,day)));
+ return date===String(year)+'-'+String(month).padStart(2,'0')+'-'+String(day).padStart(2,'0')?date:null;
+}
+function recoveryAdd(date,days){return recoveryIso(new Date(timestamp(date)+days*recoveryDayMs));}
+function recoveryWeek(date){
+ const day=new Date(timestamp(date)).getUTCDay();
+ return recoveryAdd(date,-((day+6)%7));
+}
+
+function recoveryDayLabel(date){return date?dayLabel(date,true):'Sin fecha';}
+
+function extractOpeningObservation(value){
+ const original=String(value??'');
+ const entries=[];
+ const prefix=/^(?:[ \t]*[-*•]?[ \t]*)((?:\d{4}-\d{1,2}-\d{1,2})|(?:\d{1,2}([/.-])\d{1,2}(?:\2(?:\d{4}|\d{2}))?))(?![\d/])(?:[ \t]*[:–—-][ \t]*|[ \t]+|(?=[A-Za-zÁÉÍÓÚÑáéíóúñ]|$))/u;
+ for(const line of original.replace(/\r\n?/g,'\n').split('\n')){
+  const match=line.match(prefix);
+  if(!match){
+   if(entries.length) entries.at(-1).text+='\n'+line;
+   else if(line.trim()) entries.push({text:line,date:null,short:null,raw:null});
+   continue;
+  }
+  const raw=match[1], parts=raw.split(/[./-]/).map(Number);
+  const iso=raw.match(/^\d{4}-/);
+  const [year,month,day]=iso?parts:[parts[2],parts[1],parts[0]];
+  const full=year===undefined?null:recoveryDate(year<100?2000+year:year,month,day);
+  const partial=year===undefined&&recoveryDate(2000,month,day)?String(day).padStart(2,'0')+'/'+String(month).padStart(2,'0'):null;
+  entries.push({text:line.slice(match[0].length),date:full,short:partial,raw});
  }
- const delivered=openings.groups.delivered.map(row=>({...row,days:row.deliveredAt?openingDays(row.date,timestamp(row.deliveredAt)):null}));
- return {...groups,overdue,lateDelivered:delivered.filter(row=>row.days>0).sort((a,b)=>b.days-a.days),
-  noComparison:delivered.filter(row=>row.days===null).length};
+ const usable=entries.map(entry=>({...entry,text:entry.text.trim()})).filter(entry=>entry.text);
+ const full=usable.filter(entry=>entry.date).sort((a,b)=>b.date.localeCompare(a.date));
+ const partial=usable.filter(entry=>entry.short).map(entry=>({...entry,marker:timestamp(recoveryDate(2000,+entry.short.slice(3),+entry.short.slice(0,2)))/recoveryDayMs}));
+ let latest=[], status='vacía';
+ if(full.length){
+  latest=full.filter(entry=>entry.date===full[0].date);
+  status=partial.length?'Última fecha completa; hay entradas con año pendiente':'Fecha completa';
+ }else if(partial.length){
+  const dates=[...new Set(partial.map(entry=>entry.marker))].sort((a,b)=>a-b);
+  const gaps=dates.map((day,index)=>(dates[index+1]??dates[0]+366)-day);
+  const max=Math.max(...gaps);
+  if(max>183){
+   const last=dates[gaps.indexOf(max)];
+   latest=partial.filter(entry=>entry.marker===last);
+   status='Año pendiente · orden por día y mes';
+  }else status='Año pendiente · orden sin confirmar';
+ }else if(original.trim()) status='Sin fecha identificada';
+ return {
+  ultimaFechaObservacion:latest[0]?.date||null,
+  diaMesObservacion:latest[0]?.short||null,
+  ultimaObservacion:latest.length?latest.map(entry=>entry.text).join('\n\n'):usable.length?usable[0].text:'',
+  historialObservaciones:original,estadoExtraccionObservacion:status,
+  observacionesMismoDia:latest.length,
+  entradasObservacion:usable
+ };
+}
+
+function recoveryStatus(status){
+ const key=openingStatusKey(status);
+ const label=(
+  {'en diseno':'Diseño','diseno':'Diseño','instalacion':'En instalación','en instalacion':'En instalación',
+   'construccion':'En construcción','en construccion':'En construcción','reparacion':'Reparación',
+   'en reparacion':'Reparación','permisos':'En permisos','en permisos':'En permisos',
+   'pend back':'Pend. Back','pendiente back':'Pend. Back','pend os':'Pend. OS','pendiente os':'Pend. OS',
+   'pend comercial factibilidad':'Pend. Comercial - Factibilidad','pendiente comercial factibilidad':'Pend. Comercial - Factibilidad',
+   'pend comercial pedido':'Pend. Comercial - Pedido','pendiente comercial pedido':'Pend. Comercial - Pedido'}
+ )[key] || status || 'Sin estado';
+ return {key:openingStatusKey(label),label};
+}
+function recoveryOwner(status,category){
+ const byCategory=openingStatusKey(category);
+ if(byCategory){
+  if(/^pend(?:iente)? cliente(?: |$)/.test(byCategory)) return 'client';
+  if(/^pend(?:iente)? comercial(?: |$)/.test(byCategory)) return 'commercial';
+  if(byCategory==='en gestion') return 'managing';
+  return 'unassigned';
+ }
+ if(!openingStatusKey(status)) return 'unassigned';
+ return openingGroup(status);
+}
+function recoveryWindow(row,cutoff){
+ const rule=recoveryRules.find(candidate=>candidate.pattern.test(openingStatusKey(row.status)));
+ if(!rule) return {id:'unclassified',start:null,end:null,label:'Sin proyección definida'};
+ const start=recoveryAdd(cutoff,rule.open?rule.days+1:1);
+ const end=rule.open?null:recoveryAdd(cutoff,rule.days-1);
+ return {id:rule.id,start,end,label:rule.label};
+}
+function recoveryWindowLabel(window){
+ if(!window||window.id==='unclassified') return 'Sin proyección definida';
+ return window.end?dayLabel(window.start)+' a '+dayLabel(window.end,true):'Desde '+dayLabel(window.start,true)+' · abierto';
+}
+function recoveryBreakdown(rows,property){
+ const grouped=new Map();
+ for(const row of rows){
+  const label=property==='responsibility'?recoveryResponsibility[row.responsibility]:row.checklist.label;
+  const key=property==='responsibility'?row.responsibility:row.checklist.key;
+  if(!grouped.has(key)) grouped.set(key,{key,label,rows:[]});
+  grouped.get(key).rows.push(row);
+ }
+ return [...grouped.values()].sort((a,b)=>b.rows.length-a.rows.length||a.label.localeCompare(b.label,'es'));
+}
+function openingRecovery(openings,cutoff,history=[]){
+ const cutoffMs=timestamp(cutoff);
+ const indexed=new Map([...openings.active,...openings.groups.delivered,...openings.cancelledSites].map(row=>[row.key,row]));
+ const active=openings.active.map(row=>{
+  const elapsed=openingDays(row.date,cutoffMs);
+  const delay=elapsed==null?null:Math.max(0,elapsed);
+  return {...row,delay,checklist:recoveryStatus(row.status),responsibility:recoveryOwner(row.status,row.category),
+   window:delay>0?recoveryWindow(row,cutoff):null};
+ });
+ const overdue=active.filter(row=>row.delay>0).sort((a,b)=>b.delay-a.delay);
+ const unassigned=active.filter(row=>row.delay===null);
+ const delivered=openings.groups.delivered;
+ const deliveries=delivered.filter(row=>row.deliveredAt&&row.deliveredAt<=cutoff);
+ const recovered=deliveries.filter(row=>row.date&&row.deliveredAt>row.date);
+ const deliveryCoverage=deliveries.length;
+ const qualifiedCoverage=deliveries.filter(row=>row.date).length;
+ const horizons=Object.fromEntries([...recoveryRules.map(rule=>rule.id),'unclassified'].map(id=>[id,overdue.filter(row=>row.window.id===id)]));
+ const closed=overdue.filter(row=>row.window.end);
+ const open=overdue.filter(row=>row.window.start&&!row.window.end);
+ const status=recoveryBreakdown(active,'status'), owners=recoveryBreakdown(active,'responsibility');
+ const reports=Object.fromEntries(['week','month'].map(mode=>[mode,recoveryPeriods({cutoff,overdue,closed,recovered,qualifiedCoverage,history,indexed},mode)]));
+ const cancelled=openings.cancelled;
+ return {cutoff,active,overdue,unassigned,delivered,deliveryCoverage,qualifiedCoverage,total:openings.total,cancelled,
+  gross:active.length+cancelled,horizons,closed,open,status,owners,reports,history:recoveryHistoryTransitions(history),audit:openings.audit||{}};
+}
+function recoveryPeriodStart(cutoff,mode,offset=0){
+ if(mode==='week') return recoveryAdd(recoveryWeek(cutoff),7*offset);
+ const date=new Date(timestamp(cutoff));
+ return recoveryIso(new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+offset,1)));
+}
+function recoveryPeriods(model,mode){
+ const {cutoff,overdue,closed,recovered,qualifiedCoverage,history,indexed}=model;
+ const offsets=mode==='week'?[-2,-1,0,1,2]:[-1,0,1,2];
+ const breaks=offsets.map(offset=>recoveryPeriodStart(cutoff,mode,offset));
+ const periods=breaks.map((start,index)=>{
+  const end=recoveryAdd(recoveryPeriodStart(cutoff,mode,offsets[index]+1),-1);
+  const baseline=history.filter(cut=>cut.date<start).at(-1);
+  const latest=history.filter(cut=>cut.date<=end).at(-1);
+  const observed=start<=cutoff;
+  const exact=closed.filter(row=>row.window.start>=start&&row.window.end<=end);
+  const intersects=closed.filter(row=>row.window.start<=end&&row.window.end>=start);
+  const realRows=recovered.filter(row=>row.deliveredAt>=start&&row.deliveredAt<=end);
+  const actual=observed&&qualifiedCoverage?realRows.length:null;
+  const historical=baseline?.rows.filter(row=>row.life==='active'&&row.date&&row.date<baseline.date)
+   .map(row=>({...row,window:recoveryWindow(row,baseline.date)})).filter(row=>row.window.end&&row.window.start>=start&&row.window.end<=end);
+  const historicKeys=new Set(historical?.map(row=>row.key));
+  const comparable=historical?.length&&actual!==null&&end<=cutoff&&historical.every(row=>{
+   const record=indexed.get(row.key);
+   return record&&(openingGroup(record.status)!=='delivered'||Boolean(record.date&&record.deliveredAt));
+  });
+  const compared=comparable?realRows.filter(row=>historicKeys.has(row.key)).length:null;
+  const opening=baseline?.rows.filter(row=>row.life==='active'&&row.date&&row.date<baseline.date);
+  const closing=latest?.date>=start?latest.rows.filter(row=>row.life==='active'&&row.date&&row.date<latest.date):null;
+  const periodOpening=baseline&&baseline.date===recoveryAdd(start,-1)?opening:null;
+  const periodClosing=latest&&latest.date===end?closing:null;
+  const openingKeys=new Set(periodOpening?.map(row=>row.key));
+  return {start,end,projected:historical?.length&&observed?historical.length:intersects.length?exact.length||null:null,
+   historic:Boolean(historical?.length&&observed),actual,difference:compared===null?null:compared-historical.length,compared,
+   projectedRows:exact,actualRows:realRows,initial:periodOpening?.length??null,
+   newOverdue:periodOpening&&periodClosing?periodClosing.filter(row=>!openingKeys.has(row.key)).length:null,final:periodClosing?.length??null,
+   remaining:end>=cutoff?overdue.length-closed.filter(row=>row.window.end<=end).length:null};
+ });
+ const spanning=closed.filter(row=>!periods.some(period=>row.window.start>=period.start&&row.window.end<=period.end));
+ const intervals=new Map();
+ for(const row of spanning){
+  const key=row.window.start+'/'+row.window.end;
+  if(!intervals.has(key)) intervals.set(key,{start:row.window.start,end:row.window.end,rows:[]});
+  intervals.get(key).rows.push(row);
+ }
+ return {periods,spanning,intervals:[...intervals.values()]};
+}
+function readRecoveryHistory(){
+ try{
+  const cuts=JSON.parse(localStorage.getItem(recoveryHistoryKey)||'[]');
+  return Array.isArray(cuts)?cuts.filter(cut=>cut&&typeof cut.date==='string'&&Array.isArray(cut.rows)).sort((a,b)=>a.date.localeCompare(b.date)):[];
+ }catch{return [];}
+}
+function saveRecoveryCut(openings,date){
+ const rows=[
+  ...openings.active.map(row=>({...row,life:'active'})),
+  ...openings.groups.delivered.map(row=>({...row,life:'delivered'})),
+  ...openings.cancelledSites.map(row=>({...row,life:'cancelled'}))
+ ].map(({key,life,date,status,deliveredAt})=>({key,life,date,status:openingStatusKey(status),deliveredAt}))
+  .sort((a,b)=>a.key.localeCompare(b.key));
+ const fingerprint=JSON.stringify(rows);
+ const cuts=readRecoveryHistory();
+ if(cuts.some(cut=>JSON.stringify(cut.rows)===fingerprint)) return 'El contenido de este corte ya está registrado.';
+ const week=recoveryWeek(date), previous=cuts.find(cut=>recoveryWeek(cut.date)===week);
+ if(previous&&previous.date>date) return 'Ya hay un corte más reciente para esa semana.';
+ const next=cuts.filter(cut=>recoveryWeek(cut.date)!==week).concat({date,rows}).sort((a,b)=>a.date.localeCompare(b.date));
+ try{
+  localStorage.setItem(recoveryHistoryKey,JSON.stringify(next.slice(-52)));
+  return 'Corte guardado en este navegador.';
+ }catch{return 'El navegador bloqueó el almacenamiento o alcanzó su capacidad.';}
+}
+function recoveryHistoryTransitions(history){
+ return history.slice(1).map((current,index)=>{
+  const prior=history[index], before=new Map(prior.rows.map(row=>[row.key,row])), after=new Map(current.rows.map(row=>[row.key,row]));
+  const backlog=cut=>cut.rows.filter(row=>row.life==='active'&&row.date&&row.date<cut.date);
+  const initial=backlog(prior), final=backlog(current), initialKeys=new Set(initial.map(row=>row.key));
+  const newLate=final.filter(row=>!initialKeys.has(row.key)).length;
+  const recovered=initial.filter(row=>after.get(row.key)?.life==='delivered').length;
+  const removed=initial.filter(row=>!after.has(row.key)||after.get(row.key).life==='cancelled').length;
+  const changed=current.rows.filter(row=>before.has(row.key)&&before.get(row.key).status!==row.status).length;
+  const reconciled=initial.length+newLate-recovered-removed;
+  return {start:prior.date,end:current.date,initial:initial.length,newLate,recovered,removed,changed,final:final.length,rescheduled:reconciled-final.length};
+ });
 }
 
 function openingGauge(openings,today){
@@ -1142,20 +1467,12 @@ function openingDepartmentChart(openings){
 }
 
 let openingTimeMode='opening';
-const openingChartStages=[
- ['unplanned','Sin agendar',key=>key==='sin agendar'],
- ['design','En diseño',key=>key==='en diseno'||key==='diseno'],
- ['install','En instalación',key=>key==='en instalacion'||key==='instalacion'],
- ['commercial','Pendiente comercial',(_,status)=>openingGroup(status)==='commercial'],
- ['build','En construcción',key=>key==='en construccion'||key==='construccion'],
- ['other','Otros estados',()=>true]
-];
 const openingDeadlineLabels={late:'Vencidas',watch:'Para hoy',future:'Próximas',unknown:'Sin fecha'};
 
 let openingChartObserver;
 function animateOpeningCharts(replay=false){
  openingChartObserver?.disconnect();
- const charts=[...document.querySelectorAll('.opening-stage-bars,.opening-time-segments,.opening-week-grid')];
+ const charts=[...document.querySelectorAll('.opening-time-segments,[data-recovery-bars]')];
  if(replay){
   for(const chart of charts) chart.removeAttribute('data-chart-entered');
   // Commit the removal so a new animation can begin on the same bars.
@@ -1206,14 +1523,6 @@ function openingDayBucket(row,mode,cutoff){
  return days>0?'late':'future';
 }
 
-function openingWeek(openings,today){
- const cutoff=timestamp(today);
- return Array.from({length:7},(_,index)=>{
-  const date=new Date(cutoff+(index+1)*xlsxDayMs).toISOString().slice(0,10);
-  return {date,count:openings.active.filter(row=>row.date===date).length};
- });
-}
-
 function openingTimingChart(openings,today){
  const cutoff=timestamp(today), byAssignment=openingTimeMode==='assignment';
  const labels=byAssignment?Object.entries(openingAgeBands).filter(([key])=>key!=='all'):Object.entries(openingDeadlineLabels);
@@ -1234,58 +1543,301 @@ function openingTimingChart(openings,today){
   '<div class="opening-time-segments" aria-hidden="true">'+segments+'</div><div class="opening-timing-items">'+items+'</div>';
 }
 
+let openingAnalysis=null, recoveryMode='week';
+const emptyRecoveryFilters=()=>({owner:'',status:'',scope:'',query:'',sort:'delay',page:0});
+let recoveryFilters=emptyRecoveryFilters();
+function currentOpeningRecovery(openings,today=excelToday()){
+ if(openingAnalysis?.openings!==openings||openingAnalysis?.model.cutoff!==today){
+  openingAnalysis={openings,model:openingRecovery(openings,today,readRecoveryHistory())};
+ }
+ return openingAnalysis.model;
+}
+function openingRecoverySubtitle(start,end,mode){
+ if(mode==='month') return new Intl.DateTimeFormat('es-CO',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(timestamp(start)));
+ return dayLabel(start)+' – '+dayLabel(end);
+}
+function recoveryObservationDate(row){
+ if(row.ultimaFechaObservacion) return dayLabel(row.ultimaFechaObservacion,true);
+ if(row.diaMesObservacion) return row.diaMesObservacion+' · año pendiente';
+ if(row.estadoExtraccionObservacion?.includes('orden sin confirmar')) return 'Año pendiente · orden sin confirmar';
+ return row.ultimaObservacion?'Sin fecha identificada':'Sin observación';
+}
+function recoveryMetric(label,count,filter,tone='',subtitle=''){
+ return '<button type="button" class="recovery-kpi" data-recovery-scope="'+filter+'" data-tone="'+tone+'" aria-pressed="'+(recoveryFilters.scope===filter)+'">'+
+  '<span>'+h(label)+'</span><strong>'+number(count)+'</strong>'+(subtitle?'<small>'+h(subtitle)+'</small>':'')+'</button>';
+}
+function openingPeriodHtml(model){
+ const report=model.reports[recoveryMode], {periods,intervals}=report;
+ const max=Math.max(1,...periods.flatMap(period=>[period.projected??0,period.actual??0]));
+ const chart=periods.map(period=>{
+  const name=openingRecoverySubtitle(period.start,period.end,recoveryMode);
+  const col=(key,label,count,withDetail)=>'<'+(withDetail?'button type="button" data-recovery-period="'+key+':'+period.start+'"':'div')+' class="recovery-period-col '+key+'">'+
+   '<span>'+recoveryFmt(count)+'</span><i class="opening-chart-fill" style="--column:'+((count||0)/max*100)+'%" aria-hidden="true"></i><span class="recovery-sr">'+label+' · '+h(name)+'</span>'+
+   (withDetail?openingTooltip(label+' · '+name+' · '+recoveryFmt(count)):'')+'</'+(withDetail?'button':'div')+'>';
+  return '<div class="recovery-period"><div class="recovery-period-pair">'+col('plan',period.historic?'Proyección del corte histórico':'Proyección',period.projected,!period.historic&&period.projectedRows.length>0)+
+   col('actual','Entregas reales de sedes retrasadas',period.actual,period.actualRows.length>0)+'</div><strong>'+h(name)+'</strong></div>';
+ }).join('');
+ const rows=periods.map(period=>'<tr><th scope="row">'+h(openingRecoverySubtitle(period.start,period.end,recoveryMode))+'</th>'+
+  [period.initial,period.newOverdue,period.final,period.remaining,period.difference].map(value=>'<td>'+recoveryFmt(value)+'</td>').join('')+'</tr>').join('');
+ return '<div class="recovery-legend"><span class="plan">Proyección en un periodo</span><span class="actual">Entregas reales tras la apertura</span></div>'+
+  '<div class="recovery-period-grid" data-recovery-bars aria-label="Proyección y recuperación real por periodo">'+chart+'</div>'+
+  (intervals.length?'<div class="recovery-window-list"><strong>Ventanas que cruzan periodos</strong>'+intervals.map(term=>'<span>'+h(dayLabel(term.start)+' a '+dayLabel(term.end,true))+' <b>'+number(term.rows.length)+' sedes</b></span>').join('')+'</div>':'')+
+  '<div class="recovery-reading"><span><strong>'+number(model.open.length)+'</strong> con horizonte abierto</span><span><strong>'+number(model.horizons.unclassified.length)+'</strong> sin proyección</span>'+
+  '<span>'+number(model.qualifiedCoverage)+' de '+number(model.delivered.length)+' entregadas con ambas fechas válidas</span></div>'+
+  '<details class="recovery-disclosure"><summary>Ver saldos y brechas por periodo</summary><div class="table-wrap recovery-period-table"><table><thead><tr><th>Periodo</th><th>Inicio observado</th><th>Nuevas retrasadas</th><th>Final observado</th><th>Restante estimado</th><th>Brecha comparable</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+  '<p>El saldo estimado parte de las retrasadas al corte y resta las ventanas cuyo límite ya termina en el periodo. El saldo observado requiere cortes en los límites del periodo. La brecha compara la misma cohorte de un corte anterior.</p></details>'+
+  '<p class="recovery-note">Las ventanas usan días calendario desde el corte. Los plazos abiertos indican desde cuándo podría ocurrir la entrega. Un guion indica que el dato no está determinado o que el periodo no es comparable.</p>';
+}
+function recoveryBacklogHtml(model){
+ const filter=recoveryFilters;
+ const executive=filter.status?model.active.filter(row=>row.checklist.key===filter.status):model.active;
+ const diagnosis=filter.owner?model.active.filter(row=>row.responsibility===filter.owner):model.active;
+ const owners=recoveryBreakdown(executive,'responsibility');
+ const states=recoveryBreakdown(diagnosis,'status');
+ const grand=model.active.length;
+ const responsibilities=Object.entries(recoveryResponsibility).map(([key,label])=>({key,label,rows:owners.find(item=>item.key===key)?.rows||[]}));
+ const segments=responsibilities.filter(item=>item.rows.length).map(item=>'<span data-tone="'+item.key+'" style="flex-grow:'+item.rows.length+'" title="'+h(item.label)+' '+number(item.rows.length)+'"></span>').join('');
+ function bars(groups,key){
+  const max=Math.max(1,...groups.map(item=>item.rows.length));
+  return groups.map(item=>{
+   const count=item.rows.length;
+   const associated=key==='owner'?recoveryBreakdown(item.rows,'status'):recoveryBreakdown(item.rows,'responsibility');
+   const composition=associated.slice(0,4).map(entry=>entry.label+' '+number(entry.rows.length)).join(' · ');
+   const tooltip=item.label+' · '+number(count)+' de '+number(grand)+' ('+recoveryPct(count,grand)+')'+(composition?' · '+composition+(associated.length>4?' · +'+(associated.length-4)+' categorías':''):'')+' · Selecciona para consultar las sedes';
+   return '<button type="button" class="recovery-bar" data-recovery-'+key+'="'+h(item.key)+'" aria-pressed="'+(filter[key]===item.key)+'"'+
+    (key==='owner'?' data-tone="'+item.key+'"':'')+'><span>'+h(item.label)+'</span>'+
+    '<span class="recovery-bar-track" aria-hidden="true"><i class="opening-chart-fill" style="width:'+100*count/max+'%"></i></span>'+
+    '<strong>'+number(count)+'</strong><small>'+recoveryPct(count,grand)+'</small>'+openingTooltip(tooltip)+'</button>';
+  }).join('');
+ }
+ return '<div class="recovery-backlog-grid"><section><h3>Responsabilidad</h3><div class="recovery-stack" aria-hidden="true">'+segments+'</div>'+
+  '<div class="recovery-bars" data-recovery-bars>'+bars(responsibilities,'owner')+'</div></section><section><h3>Estado del checklist</h3>'+
+  '<div class="recovery-bars" data-recovery-bars>'+(states.length?bars(states,'status'):'<p>Esta selección no tiene sedes pendientes.</p>')+'</div></section></div>';
+}
+function recoveryScopeRows(model,scope){
+ if(scope==='month') return model.closed.filter(row=>[row.window.start,row.window.end].every(d=>d.startsWith(model.cutoff.slice(0,7))));
+ if(scope==='noEnd') return model.overdue.filter(row=>!row.window.end);
+ if(scope==='overdue') return model.overdue;
+ if(scope==='unassigned') return model.unassigned;
+ return model.horizons[scope]||model.active;
+}
+function recoveryDetailRows(model){
+ const {scope,owner,status,query,sort}=recoveryFilters;
+ const match=cellKey(query);
+ return recoveryScopeRows(model,scope).filter(row=>(!owner||row.responsibility===owner)&&(!status||row.checklist.key===status)&&
+  (!match||cellKey([row.store,row.id,row.city,row.status,recoveryResponsibility[row.responsibility],row.ultimaObservacion].join(' ')).includes(match)))
+  .sort((a,b)=>sort==='name'?(a.store||a.id).localeCompare(b.store||b.id,'es',{numeric:true}):
+   sort==='date'?(a.date||'9999').localeCompare(b.date||'9999'):
+   sort==='status'?a.checklist.label.localeCompare(b.checklist.label,'es'):(b.delay??-1)-(a.delay??-1));
+}
+function recoverySiteTooltip(row){
+ return [row.id||'Sin código',row.store||row.city,'Apertura '+recoveryDayLabel(row.date),
+  row.delay==null?'Retraso sin determinar':number(row.delay)+' días de retraso',
+  row.checklist?.label||row.status||'Sin estado',recoveryResponsibility[row.responsibility],
+  row.window?.label,...(row.responsibility==='client'?[recoveryObservationDate(row),row.ultimaObservacion?.slice(0,150)]:[])].filter(Boolean).join(' · ');
+}
+function recoveryDetailHtml(model){
+ const rows=recoveryDetailRows(model), perPage=12;
+ const pages=Math.max(1,Math.ceil(rows.length/perPage));
+ recoveryFilters.page=Math.min(pages-1,recoveryFilters.page);
+ const start=recoveryFilters.page*perPage;
+ const items=rows.slice(start,start+perPage).map(row=>{
+  const client=row.responsibility==='client',comment=client?(row.ultimaObservacion||'Sin observación'):'—';
+  const stage=row.checklist.label;
+  return '<tr><td data-label="Sede"><button type="button" class="recovery-site-name" data-recovery-site="'+row.siteIndex+'" aria-label="Ver historial de '+h(row.store||row.id||'sede')+'">'+
+   h(row.store||row.id||'Sede sin nombre')+openingTooltip(recoverySiteTooltip(row))+'</button><small>'+h([row.id,row.city].filter(Boolean).join(' · ')||'Sin código registrado')+'</small></td>'+
+   '<td data-label="Apertura y retraso">'+h(recoveryDayLabel(row.date))+'<small class="'+(row.delay>0?'recovery-late':'')+'">'+(row.delay===null?'Sin fecha válida':number(row.delay)+' días de retraso')+'</small></td>'+
+   '<td data-label="Checklist y responsabilidad">'+h(stage)+'<small>'+h(recoveryResponsibility[row.responsibility])+'</small></td>'+
+   '<td data-label="Horizonte">'+(row.window?'<strong>'+h(row.window.label)+'</strong><small>'+h(row.window.start?recoveryWindowLabel(row.window):'')+'</small>':'—')+'</td>'+
+   '<td data-label="Última observación"><small>'+h(client?recoveryObservationDate(row):'')+'</small><span class="recovery-comment">'+h(comment)+'</span></td></tr>';
+ }).join('');
+ const controls='<div class="recovery-detail-foot"><span role="status">'+(rows.length?number(start+1)+'–'+number(Math.min(rows.length,start+perPage))+' de '+number(rows.length)+' sedes':'0 sedes')+'</span>'+
+  '<div><button type="button" data-recovery-page="-1"'+(start===0?' disabled':'')+'>Anterior</button><button type="button" data-recovery-page="1"'+(recoveryFilters.page+1>=pages?' disabled':'')+'>Siguiente</button></div></div>';
+ if(!rows.length) return '<p class="recovery-empty" role="status">No hay sedes con estos filtros.</p>'+controls;
+ return '<table class="recovery-sites-table"><thead><tr><th>Sede</th><th>Apertura y retraso</th><th>Checklist y responsabilidad</th><th>Horizonte</th><th>Última observación</th></tr></thead><tbody>'+items+'</tbody></table>'+controls;
+}
+function recoverySelectionText(model){
+ const {owner,status,scope}=recoveryFilters;
+ const label={month:'Con ventana este mes',noEnd:'Sin fecha máxima',overdue:'Sedes retrasadas',unassigned:'Sedes no asignadas',unclassified:'Sin proyección definida',...Object.fromEntries(recoveryRules.map(rule=>[rule.id,rule.label]))};
+ return [label[scope],recoveryResponsibility[owner],model.status.find(item=>item.key===status)?.label].filter(Boolean).join(' · ')||'Backlog operativo';
+}
+function recoveryHistoryHtml(model){
+ const items=model.history.slice(-8).reverse().map(row=>'<tr><th>'+h(dayLabel(row.start)+' a '+dayLabel(row.end,true))+'</th>'+
+  [row.initial,row.newLate,row.recovered,row.changed,row.removed,row.rescheduled,row.final].map(value=>'<td>'+number(value)+'</td>').join('')+'</tr>').join('');
+ return (items?'<div class="table-wrap recovery-period-table"><table><thead><tr><th>Cortes observados</th><th>Inicio</th><th>Nuevas</th><th>Entregadas</th><th>Cambios de estado</th><th>Retiros</th><th>Reprogramadas</th><th>Final</th></tr></thead><tbody>'+items+'</tbody></table></div>':
+  '<p>Se requieren dos cortes guardados de semanas diferentes para mostrar la evolución del backlog. Las fechas reales de entrega ya se reflejan en la proyección.</p>')+
+  '<form class="recovery-history-form"><label>Fecha de corte del archivo<input type="date" name="cutoff" max="'+model.cutoff+'" required></label>'+
+  '<label>Archivo histórico<input type="file" name="workbook" accept=".xlsx,.xlsm" required></label><button type="submit">Incorporar corte</button></form>'+
+  '<p class="recovery-note">Los cortes se guardan solo en este navegador. Se conserva el último archivo distinto de cada semana, hasta 52 cortes. Indica la fecha validada del archivo anterior.</p>';
+}
+
+function smWeeks(model){
+ const monday=recoveryWeek(model.cutoff);
+ return Array.from({length:6},(_,i)=>{
+  const start=recoveryAdd(monday,(i-5)*7),end=recoveryAdd(start,6);
+  const rows=model.delivered.filter(row=>row.deliveredAt&&row.deliveredAt>=start&&row.deliveredAt<=end&&row.deliveredAt<=model.cutoff);
+  return {start,rows};
+ });
+}
+function smWeeklyChart(model){
+ const weeks=smWeeks(model),max=Math.max(1,...weeks.map(w=>w.rows.length));
+ const chart=weeks.map(({start,rows},i)=>'<button class="sm-week" type="button" data-sm-week="'+start+'" aria-label="'+h(dayLabel(start))+', '+rows.length+' entregas"><b>'+number(rows.length)+'</b><i style="height:'+Math.max(1,44*rows.length/max)+'px;animation-delay:'+i*60+'ms"></i><span>'+h(dayLabel(start))+'</span></button>').join('');
+ return '<article class="card recovery-panel"><div class="recovery-heading"><h2>Entregas por semana</h2></div><div class="sm-weeks">'+chart+'</div><p class="sm-foot">Semana del lunes indicado. Última semana hasta el corte. '+number(model.delivered.length-model.deliveryCoverage)+' entregas sin fecha válida al corte.</p></article>';
+}
+function smProjection(model){
+ const base=model.cutoff,next=recoveryAdd(base,1);
+ const days=Array.from({length:9},(_,i)=>recoveryAdd(base,i+1));
+ const rules=[...recoveryRules,{id:'unclassified',status:'Otros estados',label:'Sin regla de proyección'}];
+ const rows=rules.map(rule=>{
+  const sites=model.horizons[rule.id],w=sites[0]?.window;
+  const dates=w?.start?(w.end?dayLabel(w.start)+' – '+dayLabel(w.end):'Desde '+dayLabel(w.start,true)):'Sin ventana';
+  return '<button type="button" class="sm-horizon" data-recovery-scope="'+rule.id+'"><span><b>'+h(rule.status)+'</b><small>'+h(rule.label)+'</small></span><em>'+h(dates)+'</em><strong>'+number(sites.length)+'</strong></button>';
+ }).join('');
+ const bars=recoveryRules.filter(rule=>!rule.open).map(rule=>'<div class="sm-line"><small>'+h(rule.id==='installation'?'Instalación':'Obra / reparación')+'</small><i style="grid-column:2/span '+(rule.days-1)+'">'+number(model.horizons[rule.id].length)+'</i></div>').join('');
+ const monthly=new Map();
+ for(const row of model.closed){
+  const from=row.window.start.slice(0,7),to=row.window.end.slice(0,7);
+  const label=from===to?openingRecoverySubtitle(row.window.end,row.window.end,'month'):dayLabel(row.window.start)+' – '+dayLabel(row.window.end,true);
+  monthly.set(label,(monthly.get(label)||0)+1);
+ }
+ const intro=recoveryMode==='month'?'<div class="sm-period-callout">'+([...monthly].map(([name,n])=>'<strong>'+number(n)+'</strong> con ventana en '+h(name)).join(' · ')||'Sin ventanas cerradas para este corte.')+'</div>':'<div class="sm-agenda" aria-label="Próximos nueve días desde el corte"><div class="sm-axis"><span>'+h(dayLabel(next))+' en adelante</span>'+days.map(d=>'<span>'+Number(d.slice(-2))+'</span>').join('')+'</div>'+bars+'</div>';
+ return intro+rows+'<p class="sm-foot">Días calendario desde el corte según el checklist. Las ventanas que cruzan dos semanas cuentan una sola vez.</p>';
+}
+function smOwners(model){
+ const max=Math.max(1,...model.owners.map(o=>o.rows.length));
+ return model.owners.map(o=>'<button type="button" class="sm-owner" data-recovery-owner="'+h(o.key)+'"><b>'+h(o.label)+'</b><i><i style="width:'+100*o.rows.length/max+'%"></i></i><strong>'+number(o.rows.length)+'</strong></button>').join('')+
+ '<button type="button" class="sm-minor" data-recovery-scope="unassigned">Sede No Asignada · '+number(model.unassigned.length)+'</button>'+
+ '<details class="recovery-disclosure"><summary>Ver cantidades por estado</summary>'+model.status.map(o=>'<button type="button" class="sm-horizon" data-recovery-status="'+h(o.key)+'"><span>'+h(o.label)+'</span><span></span><strong>'+number(o.rows.length)+'</strong></button>').join('')+'</details>';
+}
 function openingView(){
  const openings=data?.openings;
  if(!openings) return '<div class="card"><p>Selecciona un Excel que incluya la hoja Aperturas.</p></div>';
- const today=excelToday();
- const stages=openingChartStages.map(([key,label])=>({key,label,count:0}));
- for(const row of openings.active){
-  const index=openingChartStages.findIndex(([, ,test])=>test(openingStatusKey(row.status),row.status));
-  stages[index].count++;
- }
- const max=Math.max(1,...stages.map(stage=>stage.count));
- const bars=stages.map(({key,label,count})=>'<button type="button" class="opening-stage-bar" data-opening-detail="stage:'+key+'">'+
-  '<span>'+label+'</span><span class="opening-stage-track" aria-hidden="true"><i class="opening-chart-fill" style="width:'+100*count/max+'%"></i></span><strong>'+number(count)+'</strong>'+
-  openingTooltip(label+' · '+number(count)+' de '+number(openings.active.length)+' · '+percent(count/Math.max(1,openings.active.length)))+'</button>').join('');
+ const model=currentOpeningRecovery(openings);
  const modes=[['opening','Desde apertura JM'],['assignment','Desde asignación']].map(([key,label])=>
   '<button type="button" data-opening-time="'+key+'" aria-pressed="'+(key===openingTimeMode)+'" aria-controls="opening-timing">'+label+'</button>').join('');
- const week=openingWeek(openings,today), top=Math.max(1,...week.map(day=>day.count));
- const agenda=week.map(({date,count})=>{
-  const names=openings.active.filter(row=>row.date===date).slice(0,3).map(row=>row.store||row.id);
-  const more=count>names.length?' · +'+number(count-names.length)+' más':'';
-  return '<button type="button" class="opening-week-day" data-opening-detail="day:'+date+'">'+
-   '<span class="opening-week-column"><span>'+number(count)+'</span><i class="opening-chart-fill" style="height:'+77*count/top+'%"></i></span>'+
-   '<time datetime="'+date+'">'+dayLabel(date)+'</time>'+openingTooltip(dayLabel(date,true)+' · '+number(count)+' sedes'+(names.length?' · '+names.join(' / ')+more:''))+'</button>';
- }).join('');
- return '<div class="opening-dashboard">'+openingGauge(openings,today)+
-  '<div class="opening-chart-board"><section class="opening-chart-states card"><h2>'+jmIcon('ChartNoAxesColumn')+'Estado de las pendientes</h2><p>Etapas al corte</p>'+
-  '<div class="opening-stage-bars">'+bars+'</div><p class="opening-chart-hint">Selecciona una etapa para consultar sus sedes.</p></section>'+
-  '<section class="opening-chart-dates card"><h2>'+jmIcon('CalendarClock')+'Plazos de atención</h2><div class="opening-time-switch" role="group" aria-label="Referencia del plazo">'+modes+'</div>'+
-  '<section id="opening-timing">'+openingTimingChart(openings,today)+'</section><p class="opening-chart-hint">'+number(openings.active.length)+' pendientes de entrega</p></section>'+
-  '<section class="opening-week card"><h2>'+jmIcon('CalendarDays')+'Próximos siete días</h2><p><strong>'+number(week.reduce((sum,day)=>sum+day.count,0))+' aperturas previstas</strong></p>'+
-  '<div class="opening-week-grid">'+agenda+'</div></section></div>'+
+ const month=model.cutoff.slice(0,7),inMonth=model.closed.filter(row=>row.window.start.startsWith(month)&&row.window.end.startsWith(month));
+ const monthName=new Intl.DateTimeFormat('es-CO',{month:'long',timeZone:'UTC'}).format(new Date(timestamp(model.cutoff)));
+ const cards=[
+  ['overdue',model.overdue.length,'Sedes retrasadas','Apertura anterior al corte'],
+  ['month',inMonth.length,'Con ventana en '+monthName,'Entrega estimada por checklist'],
+  ['noEnd',model.overdue.length-model.closed.length,'Sin fecha máxima',number(model.open.length)+' con plazo abierto · '+number(model.horizons.unclassified.length)+' sin regla']
+ ].map(([key,n,title,sub])=>'<button type="button" class="sm-stat" data-recovery-scope="'+key+'"><b>'+number(n)+'</b><strong>'+h(title)+'</strong><small>'+h(sub)+'</small></button>').join('');
+ return '<div class="opening-dashboard recovery-dashboard sm-board">'+openingGauge(openings,model.cutoff)+
+  '<div class="sm-top">'+cards+'</div><div class="sm-main"><section class="card recovery-panel"><div class="recovery-heading"><h2 id="recovery-title">Ventanas de entrega estimadas</h2><div class="sm-switch" role="group" aria-label="Periodo de proyección">'+
+  [['week','Semanal'],['month','Mensual']].map(([key,label])=>'<button type="button" data-recovery-mode="'+key+'" aria-pressed="'+(key===recoveryMode)+'">'+label+'</button>').join('')+'</div></div><div id="sm-projection">'+smProjection(model)+'</div></section>'+
+  '<div class="sm-right"><article class="card recovery-panel"><div class="recovery-heading"><div><h2>Quién tiene el pendiente</h2><p>'+number(model.active.length)+' pendientes activas · '+number(model.cancelled)+' canceladas · '+number(model.gross)+' sin entregar</p></div></div><div id="recovery-backlog">'+smOwners(model)+'</div></article>'+smWeeklyChart(model)+'</div></div>'+
+  '<details class="sm-detail" id="sm-directory"><summary>Consultar sedes y escaladas al cliente</summary>'+
+  '<section class="card recovery-panel" aria-labelledby="recovery-detail-title"><div class="recovery-heading"><div><h2 id="recovery-detail-title" tabindex="-1">'+jmIcon('Search')+'Detalle de sedes y causales</h2>'+
+  '<p id="recovery-selection" aria-live="polite">'+h(recoverySelectionText(model))+'</p></div><button type="button" data-recovery-reset>Limpiar filtros</button></div>'+
+  '<div class="recovery-detail-controls"><label>Buscar sede o causal<input type="search" id="recovery-query" value="'+h(recoveryFilters.query)+'" placeholder="Nombre, código o comentario"></label>'+
+  '<label>Ordenar por<select id="recovery-order">'+[['delay','Mayor retraso'],['date','Fecha de apertura'],['name','Nombre de sede'],['status','Estado del checklist']].map(([value,label])=>'<option value="'+value+'"'+(recoveryFilters.sort===value?' selected':'')+'>'+label+'</option>').join('')+'</select></label></div>'+
+  '<div id="recovery-detail">'+recoveryDetailHtml(model)+'</div></section>'+
+  '</details><details class="card recovery-panel recovery-disclosure"><summary>Historial de cortes y comparación de periodos</summary><div id="recovery-periods">'+openingPeriodHtml(model)+'</div><div id="recovery-history">'+recoveryHistoryHtml(model)+'</div><p id="recovery-history-message" role="status"></p></details>'+
+  '<details class="card recovery-panel recovery-disclosure"><summary>Antigüedad desde apertura o asignación</summary><div class="opening-time-switch" role="group" aria-label="Referencia del plazo">'+modes+'</div>'+
+  '<section id="opening-timing">'+openingTimingChart(openings,model.cutoff)+'</section></details>'+
   '<dialog id="opening-sites" class="opening-sites" aria-labelledby="opening-sites-title"></dialog></div>';
 }
+function showRecoverySite(row,trigger){
+ const dialog=$('#opening-sites');
+ const latest=row.ultimaObservacion||'Sin observación registrada.';
+ const facts=[
+  ['Apertura JM',recoveryDayLabel(row.date)],['Días de retraso',recoveryFmt(row.delay)],
+  ['Checklist',row.checklist?.label||row.status||'Sin estado'],['Responsabilidad',recoveryResponsibility[row.responsibility]||'—'],
+  ['Horizonte',row.window?.label||'—'],['Ventana',row.window?.start?recoveryWindowLabel(row.window):'—'],
+  ['Asignación JM',recoveryDayLabel(row.assigned)],['Entrega real',recoveryDayLabel(row.deliveredAt)]
+ ];
+ dialog.innerHTML='<header class="opening-sites-top"><div><h2 id="opening-sites-title">'+h(row.store||row.id||'Sede sin nombre')+'</h2><span>'+h([row.id,row.city].filter(Boolean).join(' · '))+'</span></div>'+
+  '<form method="dialog"><button type="submit" autofocus>Cerrar</button></form></header>'+
+  '<div class="opening-sites-body recovery-site-body"><dl>'+facts.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+h(value)+'</dd></div>').join('')+'</dl>'+
+  (row.responsibility==='client'?'<h3>Última observación</h3><p>'+h(recoveryObservationDate(row))+' · '+h(row.estadoExtraccionObservacion)+(row.observacionesMismoDia>1?' · '+row.observacionesMismoDia+' comentarios del mismo día':'')+'</p>'+
+  '<p class="recovery-original">'+h(latest)+'</p>':'')+'</div>';
+ if(!dialog.open) dialog.showModal();
+ else dialog.querySelector('button').focus();
+ if(trigger) dialog.addEventListener('close',()=>trigger.isConnected&&trigger.focus(),{once:true});
+}
+function refreshRecoverySelection(model,refreshBars=true){
+ if(refreshBars) $('#recovery-backlog').innerHTML=smOwners(model);
+ $('#recovery-detail').innerHTML=recoveryDetailHtml(model);
+ $('#recovery-selection').textContent=recoverySelectionText(model);
+ document.querySelectorAll('[data-recovery-scope]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.recoveryScope===recoveryFilters.scope)));
+ if(refreshBars) animateOpeningCharts();
+}
+function useRecoveryControls(event){
+ const panel=event.target.closest('.recovery-dashboard');
+ if(!panel) return false;
+ const button=event.target.closest('button');
+ if(!button) return false;
+ const {recoveryMode:mode,recoveryOwner:owner,recoveryStatus:status,recoveryScope:scope,recoverySite:site,recoveryPage:page,recoveryPeriod:period}=button.dataset;
+ if(button.dataset.smWeek){
+  const week=smWeeks(currentOpeningRecovery(data.openings)).find(w=>w.start===button.dataset.smWeek);
+  if(week) showOpeningSites(null,week.rows,'Entregas · Semana del '+dayLabel(week.start));
+  return true;
+ }
+ if(mode){
+  if(mode===recoveryMode) return true;
+  recoveryMode=mode;
+  panel.querySelectorAll('[data-recovery-mode]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+  const model=currentOpeningRecovery(data.openings);
+  $('#sm-projection').innerHTML=smProjection(model);
+  $('#recovery-periods').innerHTML=openingPeriodHtml(model);
+  animateOpeningCharts();
+ }else if(site){
+  const model=currentOpeningRecovery(data.openings);
+  const row=model.active.find(row=>row.siteIndex===Number(site))||model.delivered.find(row=>row.siteIndex===Number(site));
+  if(row) showRecoverySite(row,button);
+ }else if(period){
+  const [kind,start]=period.split(':');
+  const model=currentOpeningRecovery(data.openings);
+  const entry=model.reports[recoveryMode].periods.find(item=>item.start===start);
+  if(entry) showOpeningSites(null,kind==='plan'?entry.projectedRows:entry.actualRows,
+    (kind==='plan'?'Proyección · ':'Entregas reales · ')+openingRecoverySubtitle(entry.start,entry.end,recoveryMode));
+ }else if(owner||status||scope||page||button.hasAttribute('data-recovery-reset')){
+  const model=currentOpeningRecovery(data.openings);
+  if(button.hasAttribute('data-recovery-reset')){
+   recoveryFilters=emptyRecoveryFilters();
+   $('#recovery-query').value='';
+   $('#recovery-order').value='delay';
+  }else if(page) recoveryFilters.page+=Number(page);
+  else{
+   recoveryFilters.page=0;
+   if(owner){recoveryFilters.status='';recoveryFilters.owner=recoveryFilters.owner===owner?'':owner;recoveryFilters.scope='';}
+   if(status){recoveryFilters.owner='';recoveryFilters.status=recoveryFilters.status===status?'':status;recoveryFilters.scope='';}
+   if(scope){
+    recoveryFilters.scope=recoveryFilters.scope===scope?'':scope;
+    recoveryFilters.owner=recoveryFilters.status='';
+   }
+  }
+  refreshRecoverySelection(model,Boolean(owner||status||scope||button.hasAttribute('data-recovery-reset')));
+  if(scope||owner||status){
+   $('#sm-directory').open=true;
+   const heading=$('#recovery-detail-title');
+   heading.scrollIntoView({block:'start'});
+   heading.focus({preventScroll:true});
+  }
+  const key=owner?'owner':status?'status':page?'page':'';
+  if(key&&!owner&&!status){
+   const value=owner||status||page;
+   const counterpart=[...panel.querySelectorAll('[data-recovery-'+key+']')].find(item=>item.getAttribute('data-recovery-'+key)===value&&!item.disabled);
+   (counterpart||panel.querySelector('[data-recovery-reset]')).focus({preventScroll:true});
+  }
+ }else return false;
+ return true;
+}
 
-function showOpeningSites(value){
+function showOpeningSites(value,selectedRows,selectedLabel){
  const openings=data.openings, today=excelToday(), cutoff=timestamp(today);
- const [type,key]=value.split(':');
+ const [type,key]=(value||'').split(':');
  let label, rows;
- if(type==='stage'){
-  const stage=openingChartStages.find(([id])=>id===key);
-  label=stage[1];
-  rows=openings.active.filter(row=>openingChartStages.find(([, ,test])=>test(openingStatusKey(row.status),row.status))[0]===key);
+ if(selectedRows){
+  label=selectedLabel;rows=selectedRows;
  }else if(type==='bucket'){
   label=(openingTimeMode==='assignment'?openingAgeBands:openingDeadlineLabels)[key];
   rows=openings.active.filter(row=>openingDayBucket(row,openingTimeMode,cutoff)===key);
- }else if(type==='day'){
-  label='Aperturas del '+dayLabel(key,true);
-  rows=openings.active.filter(row=>row.date===key);
  }else{
   label={total:'Registros',active:'Pendientes de entrega',delivered:'Entregadas',cancelled:'Canceladas'}[type];
   rows={total:[...openings.active,...openings.groups.delivered,...openings.cancelledSites],active:openings.active,delivered:openings.groups.delivered,cancelled:openings.cancelledSites}[type];
  }
- const estimates=new Map(openingDelays(openings,today).overdue.map(row=>[row.siteIndex,row.estimate]));
+ const estimates=new Map(currentOpeningRecovery(openings,today).overdue.map(row=>[row.siteIndex,row.window.start?recoveryWindowLabel(row.window):row.window.label]));
  const sorted=[...rows].sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||a.store.localeCompare(b.store,'es',{numeric:true}));
  const displayDate=date=>date?dayLabel(date,true):'Sin fecha';
  const items=sorted.map(row=>{
@@ -1297,7 +1849,7 @@ function showOpeningSites(value){
    (row.deliveredAt?'<div><dt>Entrega real</dt><dd>'+displayDate(row.deliveredAt)+'</dd></div>':'')+
    (estimate?'<div><dt>Solución tentativa</dt><dd>'+h(estimate)+'</dd></div>':'')+'</dl>'+
    (row.owner?'<p><strong>Responsable</strong> '+h(row.owner)+'</p>':'')+
-   (row.notes?'<details><summary>Observaciones</summary><p>'+h(row.notes)+'</p></details>':'')+'</li>';
+   (recoveryOwner(row.status,row.category)==='client'&&row.ultimaObservacion?'<details><summary>Última observación · '+h(recoveryObservationDate(row))+'</summary><p class="recovery-original">'+h(row.ultimaObservacion)+'</p></details>':'')+'</li>';
  }).join('');
  const regions=type==='delivered'?openingDepartmentChart(openings):'';
  const dialog=$('#opening-sites');
@@ -1461,6 +2013,7 @@ function paint(){
 function navigate(){const hash=location.hash.slice(1);current=Object.hasOwn(routes,hash)?hash:'cronograma';document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});paint();window.scrollTo(0,0)}
 addEventListener('hashchange',navigate);navigate();
 document.querySelector('main').addEventListener('click', event => {
+  if(current==='aperturas'&&useRecoveryControls(event)) return;
   const openingTime=event.target.closest('button[data-opening-time]');
   if(openingTime&&current==='aperturas'){
     if(openingTime.dataset.openingTime!==openingTimeMode){
@@ -1489,6 +2042,37 @@ document.querySelector('main').addEventListener('click', event => {
   calendarScale = button.dataset.scale;
   paint();
   document.querySelector('button[data-scale="' + calendarScale + '"]').focus();
+});
+document.querySelector('main').addEventListener('input', event=>{
+ if(current!=='aperturas'||!['recovery-query','recovery-order'].includes(event.target.id)) return;
+ const key=event.target.id==='recovery-query'?'query':'sort';
+ recoveryFilters[key]=event.target.value;
+ recoveryFilters.page=0;
+ refreshRecoverySelection(currentOpeningRecovery(data.openings),false);
+});
+document.querySelector('main').addEventListener('submit',async event=>{
+ const form=event.target;
+ if(!form.classList.contains('recovery-history-form')) return;
+ event.preventDefault();
+ const cutoff=form.elements.cutoff.value;
+ const file=form.elements.workbook.files[0];
+ const output=$('#recovery-history-message');
+ if(!cutoff||cutoff>excelToday()||!file) return;
+ const submit=form.querySelector('button');
+ submit.disabled=true;
+ try{
+  const parsed=await parseOpeningSheet(await openXlsx(file));
+  if(!parsed) throw new Error('El archivo no contiene la hoja Aperturas.');
+  const message=saveRecoveryCut(parsed,cutoff);
+  openingAnalysis=null;
+  const model=currentOpeningRecovery(data.openings);
+  if(!output.isConnected) return;
+  output.textContent=message;
+  $('#recovery-history').innerHTML=recoveryHistoryHtml(model);
+  $('#recovery-periods').innerHTML=openingPeriodHtml(model);
+  animateOpeningCharts();
+ }catch(error){output.textContent=error.message;}
+ finally{submit.disabled=false;}
 });
 importMotion.addEventListener('change',event=>{
   const button=document.querySelector('[data-flight-toggle]');
@@ -1666,6 +2250,78 @@ function readMesaAyuda(update,schedule,asDate) {
   return {id:id.toUpperCase(),name:frontNames.MA,start,end,quality,weight,progress,tasks};
 }
 
+async function parseOpeningSheet(book){
+ if(!book.has('Aperturas')) return null;
+ const [header=[],...rows]=await book.sheet('Aperturas');
+ const headers=header.map(value=>cellKey(String(value??'').replace(/_/g,' ')));
+ const find=(pattern)=>headers.findIndex(value=>pattern.test(value));
+ const statusIndex=find(/^(?:check seguimiento|checklist seguimiento|estado (?:del )?checklist)$/);
+ const dateIndex=find(/^fecha apertura(?: jm)?$/);
+ const idIndex=find(/^(?:sede\s*\/\s*id|cod\.? tienda|codigo tienda)$/);
+ const trackingIndex=find(/^(?:n[°º]|no\.?|numero de seguimiento)$/);
+ const cityIndex=headers.indexOf('ciudad sede'), storeIndex=headers.indexOf('tienda');
+ const assignmentIndex=headers.indexOf('fecha asignacion jm');
+ const deliveryIndex=find(/^(?:fecha (?:real de )?)?entrega cliente\b/);
+ const departmentIndex=headers.indexOf('departamento');
+ const ownerIndex=find(/^(?:responsable|responsable jm|responsable de apertura)$/);
+ const categoryIndex=find(/^(?:categorizacion|responsabilidad|categoria de responsabilidad|categoria de bloqueo)$/);
+ const notesIndex=find(/^(?:observacion(?:es)?|comentarios|notas)$/);
+ const progressIndex=headers.indexOf('%avance');
+ if(statusIndex<0||dateIndex<0) throw new Error('Aperturas requiere los encabezados CHECK SEGUIMIENTO y FECHA APERTURA JM en la fila 1.');
+ const groups=Object.fromEntries(Object.keys(openingGroups).map(group=>[group,[]]));
+ const active=[], cancelledSites=[];
+ const audit={raw:0,duplicates:0,conflicts:0,withoutCode:0,sharedCodes:0,validDelivery:0,invalidOpening:0};
+ const keys=new Map(), codes=new Map();
+ const legacy=idIndex>=0&&/^sede\s*\/\s*id$/.test(headers[idIndex]);
+ const validDate=value=>{
+  const parsed=excelDate(value,book.epoch);
+  if(!parsed) return null;
+  const [year,month,day]=parsed.split('-').map(Number);
+  return recoveryDate(year,month,day);
+ };
+ let total=0, progressSum=0, progressCount=0;
+ for(const [index,row] of rows.entries()){
+  if(!row) continue;
+  const status=cellText(row[statusIndex]), city=cellText(row[cityIndex]);
+  const store=cellText(row[storeIndex]), id=cellText(row[idIndex]), tracking=cellText(row[trackingIndex]);
+  if(!status&&!city&&!store&&!id) continue;
+  audit.raw++;
+  const identity=tracking||(legacy?id:'');
+  const fallback=[id,store,city].some(Boolean)?[id,store,city].join('|'):'fila '+index;
+  const key=identity?'seguimiento:'+cellKey(identity):'sede:'+cellKey(fallback);
+  const date=validDate(row[dateIndex]), deliveredAt=validDate(row[deliveryIndex]);
+  const originalNotes=String(row[notesIndex]??'');
+  const signature=JSON.stringify([id,status,date,deliveredAt,city,store,originalNotes,cellText(row[categoryIndex])]);
+  if(keys.has(key)){
+   audit.duplicates++;
+   if(keys.get(key)!==signature) audit.conflicts++;
+   continue;
+  }
+  keys.set(key,signature);
+  if(id&&!legacy) codes.set(cellKey(id),(codes.get(cellKey(id))||0)+1);
+  if(!id) audit.withoutCode++;
+  if(!date&&cellText(row[dateIndex])) audit.invalidOpening++;
+  total++;
+  const progress=row[progressIndex];
+  if(typeof progress==='number'&&Number.isFinite(progress)&&progress>=0&&progress<=1){progressSum+=progress;progressCount++;}
+  const record={key,siteIndex:total,status,city,store,id,date,dateText:typeof row[dateIndex]==='string'?cellText(row[dateIndex]):'',
+   assigned:validDate(row[assignmentIndex]),deliveredAt,department:cellText(row[departmentIndex]),owner:cellText(row[ownerIndex]),
+   category:cellText(row[categoryIndex]),notes:originalNotes,...extractOpeningObservation(originalNotes)};
+  if(/^(?:cancelad|anulad)[oa]s?\b/.test(openingStatusKey(status))){
+   cancelledSites.push(record);
+   continue;
+  }
+  const group=openingGroup(status);
+  groups[group].push(record);
+  if(group==='delivered'){
+   if(deliveredAt) audit.validDelivery++;
+  }else active.push(record);
+ }
+ audit.sharedCodes=[...codes.values()].filter(value=>value>1).length;
+ return {groups,active,cancelled:cancelledSites.length,cancelledSites,total,progressCount,
+  averageProgress:progressCount?progressSum/progressCount:null,hasCity:cityIndex>=0,hasStore:storeIndex>=0,audit};
+}
+
 async function parseJMWorkbook(file) {
   const book=await openXlsx(file), asDate=v=>excelDate(v,book.epoch);
   const [update,schedule]=await Promise.all([book.sheet('Actualización'),book.sheet('Cronograma')]);
@@ -1722,53 +2378,7 @@ async function parseJMWorkbook(file) {
   const support=readMesaAyuda(update,schedule,asDate);
   if(support) rubros.push(support);
   const overall=rubros.reduce((sum,r)=>sum+(r.weight??0)*(r.progress??0),0);
-  let openings=null;
-  if(book.has('Aperturas')){
-    const [header=[],...rows]=await book.sheet('Aperturas');
-    const headers=header.map(value=>cellKey(String(value??'').replace(/_/g,' ')));
-    const statusIndex=headers.indexOf('check seguimiento'), dateIndex=headers.indexOf('fecha apertura jm');
-    const cityIndex=headers.indexOf('ciudad sede'), storeIndex=headers.indexOf('tienda');
-    const idIndex=headers.findIndex(header=>/^(?:sede\s*\/\s*id|cod\.? tienda)$/.test(header));
-    const assignmentIndex=headers.indexOf('fecha asignacion jm');
-    const deliveryIndex=headers.findIndex(header=>/^(?:fecha )?entrega cliente\b/.test(header));
-    const progressIndex=headers.indexOf('%avance');
-    const departmentIndex=headers.indexOf('departamento');
-    const ownerIndex=headers.findIndex(value=>/^(responsable|responsable jm|responsable de apertura)$/.test(value));
-    const notesIndex=headers.findIndex(value=>/^(observacion(?:es)?|comentarios|notas)$/.test(value));
-    if(statusIndex<0||dateIndex<0) throw new Error('Aperturas requiere los encabezados CHECK SEGUIMIENTO y FECHA APERTURA JM en la fila 1.');
-    const groups=Object.fromEntries(Object.keys(openingGroups).map(group=>[group,[]]));
-    const active=[];
-    const cancelledSites=[];
-    let total=0, progressSum=0, progressCount=0;
-    const validDate=value=>{
-      const parsed=asDate(value), ms=parsed?timestamp(parsed):NaN;
-      return Number.isFinite(ms)&&new Date(ms).toISOString().slice(0,10)===parsed?parsed:null;
-    };
-    for(const row of rows){
-      if(!row) continue;
-      const status=cellText(row[statusIndex]), city=cellText(row[cityIndex]);
-      const store=cellText(row[storeIndex]), id=cellText(row[idIndex]);
-      if(!status&&!city&&!store&&!id) continue;
-      total++;
-      const progress=row[progressIndex];
-      if(typeof progress==='number'&&Number.isFinite(progress)&&progress>=0&&progress<=1){
-        progressSum+=progress;
-        progressCount++;
-      }
-      const dateText=typeof row[dateIndex]==='string'?cellText(row[dateIndex]):'';
-      const record={siteIndex:total,status,city,store,id,date:validDate(row[dateIndex]),dateText,assigned:validDate(row[assignmentIndex]),
-        deliveredAt:validDate(row[deliveryIndex]),department:cellText(row[departmentIndex]),owner:cellText(row[ownerIndex]),notes:cellText(row[notesIndex])};
-      if(/^(?:cancelad|anulad)[oa]s?\b/.test(openingStatusKey(status))){
-        cancelledSites.push(record);
-        continue;
-      }
-      const group=openingGroup(status);
-      groups[group].push(record);
-      if(group!=='delivered') active.push(record);
-    }
-    openings={groups,active,cancelled:cancelledSites.length,cancelledSites,total,progressCount,averageProgress:progressCount?progressSum/progressCount:null,
-      hasCity:cityIndex>=0,hasStore:storeIndex>=0};
-  }
+  const openings=await parseOpeningSheet(book);
   let risks=null;
   if(book.has('Riesgos')){
     const [header=[],...entries]=await book.sheet('Riesgos');
@@ -1819,6 +2429,9 @@ async function loadWorkbook(file, handle, automatic = false) {
     const next = await readSelectedWorkbook(file);
     const initial = !data;
     data = next;
+    if(next.openings) saveRecoveryCut(next.openings,excelToday());
+    openingAnalysis=null;
+    recoveryFilters=emptyRecoveryFilters();
     if (!data.rubros.some(r=>r.id===selectedCalendarFront)) selectedCalendarFront='all';
     selectedHandle = handle;
     selectedName = file.name;
@@ -2129,144 +2742,256 @@ async function buildUpdatePdf(snapshot,source,cutoff){
 }
 
 async function buildOpeningsPdf(openings,source,cutoff){
-  const {PDFDocument,StandardFonts,rgb}=PDFLib;
-  const pdf=await PDFDocument.create();
-  pdf.setTitle('Informe de aperturas · Jerónimo Martins');
-  const [regular,bold,tigo,client]=await Promise.all([
-    pdf.embedFont(StandardFonts.Helvetica),pdf.embedFont(StandardFonts.HelveticaBold),
-    logoBytes('.fiber-logo img').then(value=>pdf.embedPng(value)),
-    logoBytes('.client-logo').then(value=>pdf.embedPng(value))
-  ]);
-  const page=pdf.addPage([842,595]);
-  const navy=rgb(.05,.15,.29), ink=rgb(.09,.18,.31), muted=rgb(.29,.37,.48);
-  const blue=rgb(.12,.35,.68), teal=rgb(.04,.42,.37), red=rgb(.65,.20,.24), amber=rgb(.59,.34,.08);
-  const pale=rgb(.93,.96,.99), background=rgb(.96,.98,.99), white=rgb(1,1,1), border=rgb(.84,.88,.94);
-  const rect=(x,y,width,height,color)=>page.drawRectangle({x,y,width,height,color});
-  const text=(value,x,y,size=10,strong=false,color=ink,maxWidth=760)=>{
-    const font=strong?bold:regular;
-    let label=[...String(value??'').replace(/\s+/g,' ')].map(char=>{
-      try{font.encodeText(char);return char}catch{return '?'}
-    }).join('');
-    if(font.widthOfTextAtSize(label,size)>maxWidth){
-      while(label&&font.widthOfTextAtSize(label+'…',size)>maxWidth) label=label.slice(0,-1);
-      label+='…';
+ const model=currentOpeningRecovery(openings,cutoff);
+ const {PDFDocument,StandardFonts,rgb}=PDFLib;
+ const pdf=await PDFDocument.create();
+ pdf.setTitle('Informe de aperturas | Jerónimo Martins');
+ const [regular,bold,tigo,client]=await Promise.all([
+  pdf.embedFont(StandardFonts.Helvetica),pdf.embedFont(StandardFonts.HelveticaBold),
+  logoBytes('.fiber-logo img').then(bytes=>pdf.embedPng(bytes)),
+  logoBytes('.client-logo').then(bytes=>pdf.embedPng(bytes))
+ ]);
+ const w=842, height=595, margin=30, area=w-2*margin;
+ const navy=rgb(.024,.15,.294), ink=rgb(.065,.14,.24), muted=rgb(.29,.38,.49);
+ const blue=rgb(.01,.34,.70), teal=rgb(.02,.46,.39), late=rgb(.64,.17,.27), amber=rgb(.51,.30,.06);
+ const pale=rgb(.93,.96,.99), light=rgb(.96,.98,.99), white=rgb(1,1,1), stroke=rgb(.83,.89,.94);
+ const responsibilityColor={client:rgb(.055,.48,.64),commercial:rgb(.35,.26,.61),managing:blue,unassigned:muted};
+ let page;
+ function safe(value,font){
+  return [...String(value??'').replace(/[\u2010-\u2015]/g,'-')].map(char=>{
+   try{font.encodeText(char);return char;}catch{return ' ';}
+  }).join('');
+ }
+ function lines(value,size,font,available){
+  return String(value??'').split(/\n/).flatMap(paragraph=>{
+   const words=safe(paragraph,font).split(/\s+/).filter(Boolean), output=[];
+   let line='';
+   for(const word of words){
+    const candidate=line?line+' '+word:word;
+    if(font.widthOfTextAtSize(candidate,size)<=available){line=candidate;continue;}
+    if(line) output.push(line);
+    line='';
+    for(const character of word){
+     if(line&&font.widthOfTextAtSize(line+character,size)>available){output.push(line);line='';}
+     line+=character;
     }
-    page.drawText(label,{x,y,size,font,color});
+   }
+   return [...output,line];
+  });
+ }
+ function text(value,x,y,size=10,strong=false,color=ink,maxWidth=area){
+  const font=strong?bold:regular;
+  let label=safe(String(value??'').replace(/\s+/g,' '),font);
+  if(font.widthOfTextAtSize(label,size)>maxWidth){
+   while(label&&font.widthOfTextAtSize(label+'…',size)>maxWidth) label=label.slice(0,-1);
+   label+='…';
+  }
+  page.drawText(label,{x,y,size,font,color});
+ }
+ const rect=(x,y,width,height,color)=>page.drawRectangle({x,y,width,height,color});
+ function centered(value,x,y,available,size=9,strong=false,color=ink){
+  const font=strong?bold:regular;
+  const width=font.widthOfTextAtSize(safe(value,font),size);
+  text(value,x+Math.max(0,(available-Math.min(width,available))/2),y,size,strong,color,available);
+ }
+ function logo(img,x,y,width,height){
+  const fit=img.scaleToFit(width,height);
+  page.drawImage(img,{x:x+(width-fit.width)/2,y:y+(height-fit.height)/2,...fit});
+ }
+ function newPage(title,kicker){
+  page=pdf.addPage([w,height]);
+  rect(0,0,w,height,light);
+  rect(0,height-78,w,78,navy);
+  rect(0,height-78,w,3,teal);
+  text(kicker,margin,height-23,9,true,rgb(.67,.82,.95));
+  text(title,margin,height-49,23,true,white);
+  text('Corte '+dayLabel(cutoff,true),margin,height-66,9,false,white);
+  logo(tigo,642,height-57,91,30);
+  rect(742,height-61,69,40,white);
+  logo(client,748,height-57,56,30);
+ }
+ function panel(x,y,width,height,title){
+  rect(x,y,width,height,white);
+  rect(x,y+height-1,width,1,stroke);
+  text(title,x+12,y+height-18,12,true,navy,width-24);
+ }
+ function metric(x,y,width,label,value,color){
+  rect(x,y,width,48,white);
+  rect(x,y,width,2,color);
+  text(label,x+8,y+32,8.5,true,muted,width-16);
+  text(number(value),x+8,y+9,17,true,color,width-16);
+ }
+ function grid(x,top,width,headers,rows,weights,{rowHeight=18,fontSize=8,headerHeight=21}={}){
+  let y=top-headerHeight;
+  rect(x,y,width,headerHeight,pale);
+  const ratios=weights.map(value=>value/weights.reduce((sum,n)=>sum+n,0));
+  const cells=(columnRows,y,header=false)=>{
+   let offset=x;
+   columnRows.forEach((value,index)=>{
+    const span=width*ratios[index];
+    if(index===0) text(value,offset+6,y,fontSize,header,header?navy:ink,span-11);
+    else centered(value,offset,y,span,fontSize,header,header?navy:ink);
+    offset+=span;
+   });
   };
-  const drawLogo=(img,x,y,w,h)=>{
-    const fit=img.scaleToFit(w,h);
-    page.drawImage(img,{x:x+(w-fit.width)/2,y:y+(h-fit.height)/2,...fit});
-  };
-  const today=timestamp(cutoff), delays=openingDelays(openings,cutoff);
-  const ages=Object.fromEntries(Object.keys(openingAgeBands).map(key=>[key,0]));
-  const plan={today:0,future:0,unknown:0,week:0};
-  const byStatus=new Map();
-  for(const row of openings.active){
-    const key=openingStatusKey(row.status);
-    if(!byStatus.has(key)) byStatus.set(key,{label:row.status||'Sin estado',count:0});
-    byStatus.get(key).count++;
-    ages[openingAgeBand(openingDays(row.assigned,today))]++;
-    const days=openingDays(row.date,today);
-    if(days===null) plan.unknown++;
-    else if(days===0) plan.today++;
-    else if(days<0){
-      plan.future++;
-      if(days>=-7) plan.week++;
+  cells(headers,y+7,true);
+  rows.forEach((row,index)=>{
+   y-=rowHeight;
+   rect(x,y,width,rowHeight,index%2===0?white:pale);
+   cells(row,y+5);
+  });
+  return y;
+ }
+ function periodChart(x,y,width,report,mode){
+  const chart=report.periods;
+  panel(x,y,width,151,mode==='week'?'Recuperación semanal':'Recuperación mensual');
+  const max=Math.max(1,...chart.flatMap(period=>[period.projected??0,period.actual??0]));
+  const left=x+15, span=(width-30)/chart.length, bottom=y+36, plot=61;
+  for(let line=0;line<=3;line++) rect(left,bottom+line*plot/3,width-30,0.4,stroke);
+  chart.forEach((period,index)=>{
+   const origin=left+span*index, bx=origin+span/2, barWidth=Math.min(20,span*.24);
+   [[period.projected,bx-barWidth-2,blue],[period.actual,bx+2,teal]].forEach(([value,px,color],series)=>{
+    const barHeight=value==null?0:plot*value/max;
+    if(barHeight){
+     if(series) rect(px,bottom,barWidth,barHeight,color);
+     else page.drawRectangle({x:px,y:bottom,width:barWidth,height:barHeight,color:pale,borderColor:blue,borderWidth:.8});
     }
-  }
-  const delivered=openings.groups.delivered;
-  const shippedThisWeek=delivered.filter(row=>{
-    const age=openingDays(row.deliveredAt,today);
-    return age!==null&&age>=0&&age<7;
-  }).length;
-  const statuses=[...byStatus.values()].sort((a,b)=>b.count-a.count||a.label.localeCompare(b.label,'es'));
-  const statusRows=statuses.length<=10?statuses:[
-    ...statuses.slice(0,9),
-    {label:'Otros estados',count:statuses.slice(9).reduce((sum,row)=>sum+row.count,0)}
-  ];
-  rect(0,0,842,595,background);
-  rect(0,507,842,88,navy);
-  rect(0,507,842,3,teal);
-  text('JERÓNIMO MARTINS  /  SEGUIMIENTO OPERATIVO',28,568,10,true,rgb(.67,.82,.95));
-  text('Informe de aperturas',28,538,26,true,white);
-  text('Corte '+dayLabel(cutoff,true),29,519,10,false,white);
-  rect(748,530,66,46,white);
-  drawLogo(tigo,642,535,101,36);
-  drawLogo(client,750,535,59,36);
-
-  const metrics=[
-   ['Avance de entregas',percent(openings.total?delivered.length/openings.total:null),blue],
-   ['Entregadas',number(delivered.length)+' de '+number(openings.total),teal],
-    ['Pendientes',number(openings.active.length),blue],
-    ['Vencidas abiertas',number(delays.overdue.length),red],
-    ['Canceladas',number(openings.cancelled),muted]
-  ];
-  metrics.forEach(([label,value,color],index)=>{
-    const x=28+index*160;
-    rect(x,430,146,62,white);
-    rect(x,430,146,2,color);
-    text(label,x+11,471,9.5,true,muted,124);
-    text(value,x+11,444,20,true,color,124);
+    centered(recoveryFmt(value),px-2,bottom+barHeight+5,barWidth+4,8,true,color);
+   });
+   const shortDay=date=>String(+date.slice(-2))+' '+new Intl.DateTimeFormat('es-CO',{month:'short',timeZone:'UTC'}).format(new Date(timestamp(date))).replace(/\./g,'');
+   const label=mode==='week'
+    ?period.start.slice(5,7)===period.end.slice(5,7)?String(+period.start.slice(-2))+'-'+shortDay(period.end):shortDay(period.start)+' - '+shortDay(period.end)
+    :openingRecoverySubtitle(period.start,period.end,mode);
+   centered(label,origin+2,bottom-15,span-4,7.8,false,ink);
   });
+  page.drawRectangle({x:x+12,y:y+8,width:7,height:7,color:pale,borderColor:blue,borderWidth:.7});
+  text('Proyección en un periodo',x+23,y+8,8,false,muted);
+  rect(x+157,y+8,7,7,teal);
+  text('Entregas reales tras la apertura',x+168,y+8,8,false,muted);
+ }
+ const metrics=[
+  ['Total de sedes',model.total,blue],['Entregadas',model.delivered.length,teal],['Backlog operativo',model.active.length,blue],
+  ['Sedes retrasadas',model.overdue.length,late],['Sedes no asignadas',model.unassigned.length,muted],['Canceladas',model.cancelled,muted]
+ ];
+ const horizons=[
+  ...recoveryRules.map(rule=>[rule.status,rule.label,model.horizons[rule.id].length,rule.open?amber:blue]),
+  ['Sin proyección definida','',model.horizons.unclassified.length,muted]
+ ];
+ newPage('Aperturas | Resumen ejecutivo','JERÓNIMO MARTINS / SEGUIMIENTO DE CONECTIVIDAD');
+ metrics.forEach(([label,value,color],index)=>metric(margin+index*(area/6+1),456,area/6-5,label,value,color));
+ text('Horizontes de recuperación',margin,435,13,true,navy);
+ horizons.forEach(([label,range,count,color],index)=>{
+  const x=margin+index*(area/5), width=area/5-6;
+  rect(x,383,width,43,white);
+  text(label,x+7,410,8.5,true,ink,width-13);
+  text(range,x+7,395,8,false,muted,width-36);
+  centered(number(count),x+width-29,395,22,13,true,color);
+ });
+ const half=(area-12)/2;
+ periodChart(margin,219,half,model.reports.week,'week');
+ periodChart(margin+half+12,219,half,model.reports.month,'month');
+ text('Saldos y brechas',margin,201,12,true,navy);
+ const weights=[1.5,1,1,1,1,1];
+ for(const [index,mode] of ['week','month'].entries()){
+  grid(margin+index*(half+12),189,half,['Periodo','Inicio','Nuevas','Final','Estimado','Brecha'],
+   model.reports[mode].periods.map(p=>[openingRecoverySubtitle(p.start,p.end,mode),
+    ...[p.initial,p.newOverdue,p.final,p.remaining,p.difference].map(recoveryFmt)]),weights,
+   {fontSize:7.8,rowHeight:15,headerHeight:17});
+ }
+ const weekWindows=model.reports.week.intervals.map(term=>dayLabel(term.start)+' a '+dayLabel(term.end,true)+' ('+number(term.rows.length)+')').join(' · ');
+ const monthWindows=model.reports.month.intervals.map(term=>dayLabel(term.start)+' a '+dayLabel(term.end,true)+' ('+number(term.rows.length)+')').join(' · ');
+ text('Ventanas semanales sin asignación puntual: '+(weekWindows||'ninguna')+'   |   Mensuales: '+(monthWindows||'ninguna'),margin,84,8.2,false,ink);
+ text(number(model.open.length)+' con horizonte abierto · '+number(model.qualifiedCoverage)+' de '+number(model.delivered.length)+' entregadas con fecha de apertura y entrega válidas.',margin,69,8.2,false,ink);
+ text('Proyección en días calendario. Inicio, nuevas y final requieren cortes en los límites del periodo. Brecha: misma cohorte con datos históricos.',margin,54,8.1,false,muted);
+ text('Estimado: retrasadas al corte menos ventanas cuyo límite termina en el periodo. Guion: dato sin determinar o periodo no comparable.',margin,41,8.1,false,muted);
 
-  function panel(x,y,w,height,title,subtitle){
-    rect(x,y,w,height,white);
-    rect(x,y+height-2,w,2,border);
-    text(title,x+12,y+height-23,14,true,ink,w-24);
-    text(subtitle,x+12,y+height-39,9,false,muted,w-24);
-  }
-  function bars(x,y,w,entries,total){
-    entries.forEach(([name,value,color],i)=>{
-      const yy=y-i*13;
-      text(name,x,yy,9,false,ink,136);
-      rect(x+143,yy+1,w-179,5,pale);
-      if(value) rect(x+143,yy+1,(w-179)*value/Math.max(total,1),5,color);
-      text(value,x+w-26,yy,9,true,color,26);
-    });
-  }
-  panel(28,290,386,125,'Días desde la asignación','Antigüedad de las  '+number(openings.active.length)+'  aperturas pendientes');
-  bars(40,361,360,[
-    ['0 a 15 días',ages.recent,teal],['16 a 29 días',ages.watch,amber],
-    ['30 días o más',ages.late,red],['Sin fecha de asignación',ages.unknown,muted],
-    ['Asignación futura',ages.future,blue]
-  ],openings.active.length);
-  panel(428,290,386,125,'Apertura JM','Situación frente a la fecha objetivo de la tienda');
-  bars(440,361,360,[
-    ['Vencidas',delays.overdue.length,red],['Para hoy',plan.today,amber],
-    ['Próximas',plan.future,blue],['Fecha sin confirmar',plan.unknown,muted]
-  ],openings.active.length);
-
-  panel(28,58,386,217,'Pendientes por estado','Distribución de los casos que faltan por entregar');
-  statusRows.forEach((item,i)=>{
-    const y=218-i*15;
-    if(i%2===0) rect(39,y-4,364,14,pale);
-    const label=item.label.charAt(0).toUpperCase()+item.label.slice(1);
-    text(label,45,y,9,false,ink,318);
-    text(number(item.count),374,y,9,true,blue,23);
+ function distribution(x,top,width,title,items,owner=false){
+  panel(x,top-35-items.length*18,width,35+items.length*18,title);
+  const total=model.active.length, largest=Math.max(1,...items.map(item=>item.rows.length));
+  items.forEach((item,index)=>{
+   const y=top-34-index*18, color=owner?responsibilityColor[item.key]:blue;
+   text(item.label,x+11,y,8.8,false,ink,179);
+   const track=width-247;
+   rect(x+188,y+1,track,5,pale);
+   if(item.rows.length) rect(x+188,y+1,track*item.rows.length/largest,5,color);
+   centered(number(item.rows.length),x+width-54,y,22,8.5,true,color);
+   centered(recoveryPct(item.rows.length,total),x+width-32,y,28,8,false,muted);
   });
+ }
+ newPage('Backlog | Responsabilidades y bloqueos','JERÓNIMO MARTINS / DIAGNÓSTICO OPERATIVO');
+ const ownership=Object.entries(recoveryResponsibility).map(([key,label])=>({key,label,rows:model.owners.find(entry=>entry.key===key)?.rows||[]}));
+ const leftWidth=371, right=margin+leftWidth+12, rightWidth=area-leftWidth-12;
+ const clientCount=ownership[0].rows.length;
+ text(number(model.gross)+' backlog bruto   |   '+number(model.active.length)+' operativo   |   '+number(model.cancelled)+' canceladas',margin,482,13,true,navy);
+ text('Pendiente Cliente: '+number(clientCount)+' sedes · '+recoveryPct(clientCount,model.active.length)+' del total operativo',margin,461,10,false,muted);
+ distribution(margin,437,leftWidth,'Responsabilidad',ownership,true);
+ distribution(right,437,rightWidth,'Estado del checklist',model.status.slice(0,15));
+ text('Principales bloqueos',margin,312,11,true,navy);
+ model.status.slice(0,4).forEach((item,index)=>{
+  text(item.label+' · '+number(item.rows.length)+' sedes',margin,294-index*16,9,false,ink,leftWidth);
+ });
+ if(model.status.length>15){
+  for(let start=15;start<model.status.length;start+=22){
+   newPage('Backlog | Estados del checklist','JERÓNIMO MARTINS / CONTINUACIÓN');
+   distribution(margin,489,area,'Estado del checklist · continuación',model.status.slice(start,start+22));
+  }
+ }
+ if(model.history.length){
+  newPage('Evolución observada | Cortes del backlog','JERÓNIMO MARTINS / HISTORIAL');
+  grid(margin,485,area,['Intervalo','Inicio','Nuevas','Entregadas','Cambios','Retiros','Reprogramadas','Final'],
+   model.history.slice(-12).map(row=>[dayLabel(row.start)+' a '+dayLabel(row.end,true),
+    ...[row.initial,row.newLate,row.recovered,row.changed,row.removed,row.rescheduled,row.final].map(number)]),
+   [1.6,1,1,1,1,1,1.15,1]);
+ }else{
+  text('Evolución observada',margin,206,11,true,navy);
+  text('Disponible al registrar dos cortes semanales distintos.',margin,190,9,false,muted,leftWidth);
+ }
 
-  panel(428,58,386,217,'Zoom de retrasos','Solución tentativa por etapa desde el corte');
-  const rules=[
-    ...openingDelayRules.map(rule=>[rule.label,rule.range,delays[rule.id].length]),
-    ...(delays.unclassified.length?[['Otros estados','Por definir',delays.unclassified.length]]:[])
+ const labels=['Sede / código','Apertura / retraso','Checklist / responsabilidad','Horizonte','Última observación'];
+ const widths=[134,96,150,124,278], priority=model.overdue.slice(0,8);
+ let y;
+ function detailPage(){
+  newPage('Sedes prioritarias | Causales registradas','JERÓNIMO MARTINS / DETALLE OPERATIVO');
+  text(number(priority.length)+' sedes prioritarias por mayor antigüedad.',margin,494,10,false,muted);
+  grid(margin,480,area,labels,[],widths,{fontSize:8});
+  y=457;
+ }
+ detailPage();
+ if(!priority.length) text('Sin sedes retrasadas en el corte.',margin+8,430,10,false,muted);
+ for(const [index,row] of priority.entries()){
+  const note=row.responsibility==='client'?[recoveryObservationDate(row),row.ultimaObservacion||'Sin observaciones registradas.'].join('\n'):'—';
+  const fields=[
+   [row.store||row.id||'Sin nombre',row.id||'Sin código'].join('\n'),
+   [recoveryDayLabel(row.date),number(row.delay)+' días'].join('\n'),
+   [row.checklist.label,recoveryResponsibility[row.responsibility]].join('\n'),
+   [row.window.label,row.window.start?recoveryWindowLabel(row.window):''].filter(Boolean).join('\n'),note
   ];
-  rules.forEach(([label,range,count],i)=>{
-    const y=218-i*19;
-    if(i%2===0) rect(439,y-5,364,18,pale);
-    text(label,445,y,9,false,ink,211);
-    text(range,662,y,9,false,muted,99);
-    text(number(count),774,y,9,true,count?red:muted,24);
-  });
-  text('Próximos 7 días',442,116,10,true,ink);
-  text(number(plan.week)+' aperturas con fecha prevista',578,116,10,true,blue,222);
-  text('Últimos 7 días',442,96,10,true,ink);
-  text(number(shippedThisWeek)+' entregas registradas',578,96,10,true,teal,222);
-  text('Vencida = pendiente con fecha de apertura anterior al corte.',442,75,8.5,false,muted,355);
-
-  const coverage='Promedio de la columna %AVANCE: '+percent(openings.averageProgress)+' ('+number(openings.progressCount)+' de '+number(openings.total)+' registros).';
-  text(coverage+' Pendientes incluye vencidas. Días calendario.',28,40,8.5,false,muted,786);
-  text('Fuente: '+(source||'Matriz JM')+' · Hoja Aperturas',28,24,8.5,false,muted,786);
-  return pdf.save();
+  const formatted=fields.map((field,column)=>lines(field,8.6,regular,widths[column]-16));
+  const maxLines=Math.max(...formatted.map(column=>column.length));
+  let offset=0;
+  while(offset<maxLines){
+   if(y<86||(offset===0&&maxLines*11+13>y-56&&maxLines<=30)) detailPage();
+   const fit=Math.min(maxLines-offset,Math.floor((y-60)/11));
+   const rowHeight=fit*11+12;
+   rect(margin,y-rowHeight,area,rowHeight,index%2===0?white:pale);
+   let x=margin;
+   formatted.forEach((values,column)=>{
+    if(offset&&column===0&&!values[offset]) text('Continuación',x+8,y-13,8.6,false,muted,widths[column]-16);
+    values.slice(offset,offset+fit).forEach((line,i)=>text(line,x+8,y-13-i*11,8.6,false,ink,widths[column]-16));
+    x+=widths[column];
+   });
+   y-=rowHeight;
+   offset+=fit;
+  }
+ }
+ const all=pdf.getPages();
+ all.forEach((item,index)=>{
+  page=item;
+  rect(margin,30,area,.75,stroke);
+  text('Fuente: '+(source||'Matriz JM')+' · Hoja Aperturas',margin,17,8,false,muted,670);
+  centered((index+1)+' / '+all.length,w-83,17,53,8,true,navy);
+ });
+ return pdf.save();
 }
 
 const openingsPdfButton=document.getElementById('download-openings');
