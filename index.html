@@ -1771,8 +1771,8 @@ function recoveryHistoryTransitions(history){
 }
 
 function openingGauge(openings,today){
- const count=openings.groups.delivered.length, total=openings.total, fraction=total?count/total:null;
- const label=total?percent(fraction):'—', segments=48;
+ const count=openings.groups.delivered.length, total=openings.total, fraction=openings.averageProgress;
+ const label=fraction!=null?percent(fraction):'—', segments=48;
  const filled=segments*(fraction??0);
  const ticks=Array.from({length:segments},(_,index)=>{
   const value=Math.max(0,Math.min(1,filled-index));
@@ -1781,11 +1781,11 @@ function openingGauge(openings,today){
   const light=value>0?'<path class="opening-ring-fill" data-segment="'+index+'" d="M64 8v'+(13*value)+'" stroke="hsl('+hue+' 86% 63%)"/>':'';
   return '<g transform="rotate('+((index+.5)*360/segments)+' 64 64)">'+base+light+'</g>';
  }).join('');
- return '<section class="card opening-gauge"><h2>Avance de entregas</h2>'+
-  '<svg viewBox="0 0 128 128" role="img" aria-label="'+(total?label+' entregado':'Avance por informar')+'">'+
+ return '<section class="card opening-gauge"><h2>Avance promedio de las sedes</h2>'+
+  '<svg viewBox="0 0 128 128" role="img" aria-label="'+(fraction!=null?label+' de avance promedio':'Avance por informar')+'">'+
   '<circle cx="64" cy="64" r="36" fill="#101f36" stroke="#2d4661"/><g fill="none" stroke-width="3.8">'+ticks+
   '</g><text class="opening-ring-percent" x="64" y="73" text-anchor="middle">'+label+'</text></svg>'+
-  '<p><strong>'+number(count)+'</strong> entregadas de '+number(total)+' registros</p>'+
+  '<p>Promedio de %AVANCE · '+number(openings.progressCount)+' de '+number(total)+' registros con dato</p>'+
   '<div class="opening-banner-numbers">'+[
    ['total','Registros',total,'OpeningLayers'],['delivered','Entregadas',count,'CircleCheck'],
    ['active','Pendientes',openings.active.length,'Clock3'],['cancelled','Canceladas',openings.cancelled,'CircleX']
@@ -2903,7 +2903,7 @@ async function parseOpeningSheet(book){
  const ownerIndex=find(/^(?:responsable|responsable jm|responsable de apertura)$/);
  const categoryIndex=find(/^(?:categorizacion|responsabilidad|categoria de responsabilidad|categoria de bloqueo)$/);
  const notesIndex=find(/^(?:observacion(?:es)?|comentarios|notas)$/);
- const progressIndex=headers.indexOf('%avance');
+ const progressIndex=find(/^%\s*avance$/);
  if(statusIndex<0||dateIndex<0) throw new Error('Aperturas requiere los encabezados CHECK SEGUIMIENTO y FECHA APERTURA JM en la fila 1.');
  const groups=Object.fromEntries(Object.keys(openingGroups).map(group=>[group,[]]));
  const active=[], cancelledSites=[];
@@ -3489,7 +3489,7 @@ async function buildOpeningsPdf(openings,source,cutoff){
  {
  newPage('Sedes retrasadas | Cronograma de ejecución','TIGO BUSINESS   /   JERÓNIMO MARTINS   /   SD-WAN');
  const cards=[
-  ['Avance de entregas',model.total?percent(model.delivered.length/model.total):'—'],
+  ['Avance promedio de las sedes',openings.averageProgress!=null?percent(openings.averageProgress):'—'],
   ['Registros',number(model.total)],['Entregadas',number(model.delivered.length)],
   ['Pendientes',number(model.active.length)],['Canceladas',number(model.cancelled)]
  ];
