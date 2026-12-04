@@ -1492,7 +1492,7 @@ const openingAgeBands={
 function openingGroup(status){
  const key=openingStatusKey(status);
  if(/^entregad[ao]s?\b/.test(key)) return 'delivered';
- if(/^pend(?:iente)?\s*comercial\b/.test(key)) return 'commercial';
+ if(/^(?:pend(?:iente)?\s*comercial\b|(?:factibilidad|pedido)$)/.test(key)) return 'commercial';
  if(/^pend(?:iente)?\s*cliente\b/.test(key)) return 'client';
  return 'managing';
 }
@@ -1594,15 +1594,15 @@ function recoveryStatus(status){
    'construccion':'En construcción','en construccion':'En construcción','reparacion':'Reparación',
    'en reparacion':'Reparación','permisos':'En permisos','en permisos':'En permisos',
    'pend back':'Pend. Back','pendiente back':'Pend. Back','pend os':'Pend. OS','pendiente os':'Pend. OS',
-   'pend comercial factibilidad':'Pend. Comercial - Factibilidad','pendiente comercial factibilidad':'Pend. Comercial - Factibilidad',
-   'pend comercial pedido':'Pend. Comercial - Pedido','pendiente comercial pedido':'Pend. Comercial - Pedido'}
+   'factibilidad':'Pend. Comercial - Factibilidad','pend comercial factibilidad':'Pend. Comercial - Factibilidad','pendiente comercial factibilidad':'Pend. Comercial - Factibilidad',
+   'pedido':'Pend. Comercial - Pedido','pend comercial pedido':'Pend. Comercial - Pedido','pendiente comercial pedido':'Pend. Comercial - Pedido'}
  )[key] || status || 'Sin estado';
  return {key:openingStatusKey(label),label};
 }
 function recoveryOwner(status,category){
  const checklist=openingStatusKey(status);
  if(/^pend(?:iente)? back$/.test(checklist)) return 'commercial';
- if(/^(?:pend(?:iente)? comercial )?(?:factibilidad|pedido)$/.test(checklist)) return 'managing';
+ if(/^(?:pend(?:iente)? comercial )?(?:factibilidad|pedido)$/.test(checklist)) return 'commercial';
  const byCategory=openingStatusKey(category);
  if(byCategory){
   if(/^pend(?:iente)? cliente(?: |$)/.test(byCategory)) return 'client';
